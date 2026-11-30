@@ -1520,3 +1520,1705 @@ document.addEventListener("DOMContentLoaded", function () {
     updateValidSampleCount();
 
 });
+
+
+
+
+/* ========================================================================== */
+/* LAB SEATING MAP                                                            */
+/* ========================================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const initialLabSelect = document.getElementById("initialLabSelect");
+    const labWelcomeCard = document.getElementById("labWelcomeCard");
+    const labDirectoryApp = document.getElementById("labDirectoryApp");
+
+    const labSelect = document.getElementById("labSelect");
+    const employeeSelect = document.getElementById("employeeSelect");
+    const personSearch = document.getElementById("personSearch");
+    const searchResults = document.getElementById("searchResults");
+
+    const locatePersonBtn = document.getElementById("locatePersonBtn");
+    const editLayoutBtn = document.getElementById("editLayoutBtn");
+
+    const lab1Plan = document.getElementById("lab1Plan");
+    const lab2Plan = document.getElementById("lab2Plan");
+
+    const activeLabTitle = document.getElementById("activeLabTitle");
+    const activeLabSubtitle = document.getElementById("activeLabSubtitle");
+    const selectedLocationText = document.getElementById(
+        "selectedLocationText"
+    );
+
+    const lab1SeatCount = document.getElementById("lab1SeatCount");
+    const lab2SeatCount = document.getElementById("lab2SeatCount");
+
+    const assignmentModal = document.getElementById("assignmentModal");
+    const assignmentModalOverlay = document.getElementById(
+        "assignmentModalOverlay"
+    );
+
+    const assignmentModalTitle = document.getElementById(
+        "assignmentModalTitle"
+    );
+
+    const modalSeatReference = document.getElementById(
+        "modalSeatReference"
+    );
+
+    const assignmentForm = document.getElementById("assignmentForm");
+    const assignmentPerson = document.getElementById("assignmentPerson");
+    const assignmentStatus = document.getElementById("assignmentStatus");
+
+    const closeAssignmentModal = document.getElementById(
+        "closeAssignmentModal"
+    );
+
+    const clearAssignmentBtn = document.getElementById(
+        "clearAssignmentBtn"
+    );
+
+    const allSeats = Array.from(document.querySelectorAll(".seat"));
+
+    let activeLab = "";
+    let selectedSeat = null;
+    let editMode = false;
+
+    const personnelList = [
+        "Aaron",
+        "Alberto",
+        "Alejandro",
+        "Anthony",
+        "Cristel",
+        "Dorothy",
+        "Dylana",
+        "Felix",
+        "Fernanda",
+        "Geiner",
+        "Isaac",
+        "Iveth",
+        "Jennifer",
+        "Jose",
+        "Joshua",
+        "Junior",
+        "Kendy",
+        "Kevin",
+        "Manfred",
+        "Mauricio",
+        "Ignacio",
+        "Omar",
+        "Randy",
+        "Rolando",
+        "Susana",
+        "Valeria"
+    ];
+
+    const statusLabels = {
+        tester: "Tester",
+        technician: "Technician",
+        learning: "Learning",
+        supervisor: "Supervisor",
+        unassigned: "Unassigned"
+    };
+
+    const statusClasses = [
+        "status-tester",
+        "status-technician",
+        "status-learning",
+        "status-away",
+        "status-unassigned"
+    ];
+
+    function initializeLabMap() {
+
+        restoreSavedAssignments();
+        populateAssignmentPersonList();
+        renderAllSeats();
+        updateSeatCounters();
+        attachSeatEvents();
+
+    }
+
+    function getCurrentLabSeats() {
+
+        return allSeats.filter(function (seat) {
+            return seat.dataset.lab === activeLab;
+        });
+
+    }
+
+    function getAssignedSeats() {
+
+        return allSeats.filter(function (seat) {
+
+            const person = seat.dataset.person.trim();
+
+            return person !== "" && person !== "I-learning";
+
+        });
+
+    }
+
+    function populateAssignmentPersonList() {
+
+        assignmentPerson.innerHTML =
+            '<option value="">Unassigned</option>' +
+            '<option value="I-learning">I-learning</option>';
+
+        personnelList.forEach(function (person) {
+
+            const option = document.createElement("option");
+
+            option.value = person;
+            option.textContent = person;
+
+            assignmentPerson.appendChild(option);
+
+        });
+
+    }
+
+    function renderAllSeats() {
+
+        allSeats.forEach(function (seat) {
+
+            const person = seat.dataset.person || "";
+            const seatReference = seat.dataset.seat;
+            const status = seat.dataset.status || "unassigned";
+
+            seat.innerHTML = "";
+
+            const statusIndicator = document.createElement("span");
+
+            statusIndicator.className =
+                "seat-status status-" + status;
+
+            const personLabel = document.createElement("span");
+
+            personLabel.className = "seat-person";
+
+            personLabel.textContent =
+                person.trim() === ""
+                    ? "Available"
+                    : person;
+
+            const referenceLabel = document.createElement("span");
+
+            referenceLabel.className = "seat-reference";
+            referenceLabel.textContent = seatReference;
+
+            const tooltip = document.createElement("div");
+
+            tooltip.className = "seat-tooltip";
+
+            const tooltipName = document.createElement("strong");
+
+            tooltipName.textContent =
+                person.trim() === ""
+                    ? "Unassigned seat"
+                    : person;
+
+            const tooltipDetails = document.createElement("span");
+
+            tooltipDetails.textContent =
+                getLabDisplayName(seat.dataset.lab) +
+                " · " +
+                seatReference +
+                " · " +
+                statusLabels[status];
+
+            tooltip.appendChild(tooltipName);
+            tooltip.appendChild(tooltipDetails);
+
+            seat.appendChild(statusIndicator);
+            seat.appendChild(personLabel);
+            seat.appendChild(referenceLabel);
+            seat.appendChild(tooltip);
+
+            seat.setAttribute(
+                "aria-label",
+                tooltipName.textContent + ", " + tooltipDetails.textContent
+            );
+
+            seat.setAttribute("tabindex", "0");
+
+        });
+
+        populateEmployeeSelect();
+
+    }
+
+    function updateSeatCounters() {
+
+        const lab1Seats = allSeats.filter(function (seat) {
+            return seat.dataset.lab === "lab1";
+        });
+
+        const lab2Seats = allSeats.filter(function (seat) {
+            return seat.dataset.lab === "lab2";
+        });
+
+        const lab1Assigned = lab1Seats.filter(function (seat) {
+            return seat.dataset.person.trim() !== "";
+        }).length;
+
+        const lab2Assigned = lab2Seats.filter(function (seat) {
+            return seat.dataset.person.trim() !== "";
+        }).length;
+
+        lab1SeatCount.textContent =
+            lab1Assigned + " of " + lab1Seats.length + " assigned";
+
+        lab2SeatCount.textContent =
+            lab2Assigned + " of " + lab2Seats.length + " assigned";
+
+    }
+
+    function populateEmployeeSelect() {
+
+        const previousSelection = employeeSelect.value;
+
+        employeeSelect.innerHTML =
+            '<option value="">Select a person</option>';
+
+        const seats = getAssignedSeats()
+            .slice()
+            .sort(function (seatA, seatB) {
+
+                return seatA.dataset.person.localeCompare(
+                    seatB.dataset.person
+                );
+
+            });
+
+        seats.forEach(function (seat) {
+
+            const option = document.createElement("option");
+
+            option.value = seat.dataset.seat;
+
+            option.textContent =
+                seat.dataset.person +
+                " — " +
+                getLabDisplayName(seat.dataset.lab);
+
+            employeeSelect.appendChild(option);
+
+        });
+
+        const previousOptionExists = Array.from(
+            employeeSelect.options
+        ).some(function (option) {
+            return option.value === previousSelection;
+        });
+
+        if (previousOptionExists) {
+            employeeSelect.value = previousSelection;
+        }
+
+    }
+
+    function showLab(labValue) {
+
+        if (!labValue) {
+            return;
+        }
+
+        activeLab = labValue;
+
+        labWelcomeCard.hidden = true;
+        labDirectoryApp.hidden = false;
+
+        labSelect.value = labValue;
+
+        lab1Plan.hidden = labValue !== "lab1";
+        lab2Plan.hidden = labValue !== "lab2";
+
+        activeLabTitle.textContent = getLabDisplayName(labValue);
+
+        activeLabSubtitle.textContent =
+            "Select a person to highlight the assigned location in " +
+            getLabDisplayName(labValue) +
+            ".";
+
+        selectedLocationText.textContent =
+            "Select a person from the list";
+
+        clearSeatHighlights();
+
+        personSearch.value = "";
+        searchResults.hidden = true;
+
+        labDirectoryApp.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }
+
+    function getLabDisplayName(labValue) {
+
+        if (labValue === "lab1") {
+            return "Lab 1";
+        }
+
+        if (labValue === "lab2") {
+            return "Lab 2";
+        }
+
+        return "Laboratory";
+
+    }
+
+    function locateSeatByReference(seatReference) {
+
+        if (!seatReference) {
+
+            selectedLocationText.textContent =
+                "Select a person from the list";
+
+            return;
+
+        }
+
+        const seat = allSeats.find(function (currentSeat) {
+            return currentSeat.dataset.seat === seatReference;
+        });
+
+        if (!seat) {
+            return;
+        }
+
+        const targetLab = seat.dataset.lab;
+
+        if (activeLab !== targetLab) {
+
+            showLab(targetLab);
+            labSelect.value = targetLab;
+
+        }
+
+        clearSeatHighlights();
+
+        seat.classList.add("is-selected");
+
+        selectedLocationText.textContent =
+            seat.dataset.person +
+            " · " +
+            getLabDisplayName(targetLab) +
+            " · Seat " +
+            seat.dataset.seat;
+
+        employeeSelect.value = seat.dataset.seat;
+
+        window.setTimeout(function () {
+
+            seat.scrollIntoView({
+                behavior: "smooth",
+                block: "center",
+                inline: "center"
+            });
+
+        }, 150);
+
+    }
+
+    function clearSeatHighlights() {
+
+        allSeats.forEach(function (seat) {
+            seat.classList.remove("is-selected");
+        });
+
+    }
+
+    function filterPersonnel(searchValue) {
+
+        const normalizedSearch = searchValue
+            .trim()
+            .toLowerCase();
+
+        searchResults.innerHTML = "";
+
+        if (normalizedSearch === "") {
+
+            searchResults.hidden = true;
+            return;
+
+        }
+
+        const matches = getAssignedSeats().filter(function (seat) {
+
+            return seat.dataset.person
+                .toLowerCase()
+                .includes(normalizedSearch);
+
+        });
+
+        if (matches.length === 0) {
+
+            const emptyMessage = document.createElement("div");
+
+            emptyMessage.className = "search-result-item";
+            emptyMessage.textContent = "No personnel found.";
+
+            searchResults.appendChild(emptyMessage);
+            searchResults.hidden = false;
+
+            return;
+
+        }
+
+        matches.forEach(function (seat) {
+
+            const resultButton = document.createElement("button");
+
+            resultButton.type = "button";
+            resultButton.className = "search-result-item";
+
+            const resultName = document.createElement("strong");
+            resultName.textContent = seat.dataset.person;
+
+            const resultLocation = document.createElement("span");
+
+            resultLocation.textContent =
+                getLabDisplayName(seat.dataset.lab) +
+                " · Seat " +
+                seat.dataset.seat;
+
+            resultButton.appendChild(resultName);
+            resultButton.appendChild(resultLocation);
+
+            resultButton.addEventListener("click", function () {
+
+                personSearch.value = seat.dataset.person;
+                searchResults.hidden = true;
+
+                locateSeatByReference(seat.dataset.seat);
+
+            });
+
+            searchResults.appendChild(resultButton);
+
+        });
+
+        searchResults.hidden = false;
+
+    }
+
+    function toggleEditMode() {
+
+        editMode = !editMode;
+
+        editLayoutBtn.classList.toggle("active", editMode);
+        editLayoutBtn.setAttribute(
+            "aria-pressed",
+            String(editMode)
+        );
+
+        allSeats.forEach(function (seat) {
+            seat.classList.toggle("editable", editMode);
+        });
+
+        if (editMode) {
+
+            editLayoutBtn.lastChild.textContent = " Finish Editing";
+
+            selectedLocationText.textContent =
+                "Editing enabled · Select any seat";
+
+        } else {
+
+            editLayoutBtn.lastChild.textContent =
+                " Edit Assignments";
+
+            selectedLocationText.textContent =
+                "Select a person from the list";
+
+        }
+
+    }
+
+    function attachSeatEvents() {
+
+        allSeats.forEach(function (seat) {
+
+            seat.addEventListener("click", function () {
+
+                if (editMode) {
+
+                    openAssignmentEditor(seat);
+                    return;
+
+                }
+
+                const person = seat.dataset.person.trim();
+
+                if (person !== "") {
+                    locateSeatByReference(seat.dataset.seat);
+                }
+
+            });
+
+            seat.addEventListener("keydown", function (event) {
+
+                if (event.key !== "Enter" && event.key !== " ") {
+                    return;
+                }
+
+                event.preventDefault();
+
+                if (editMode) {
+                    openAssignmentEditor(seat);
+                } else {
+                    locateSeatByReference(seat.dataset.seat);
+                }
+
+            });
+
+        });
+
+    }
+
+    function openAssignmentEditor(seat) {
+
+        selectedSeat = seat;
+
+        const person = seat.dataset.person || "";
+        const status = seat.dataset.status || "unassigned";
+
+        assignmentModalTitle.textContent =
+            person.trim() === ""
+                ? "Assign personnel"
+                : "Edit " + person;
+
+        modalSeatReference.textContent =
+            getLabDisplayName(seat.dataset.lab) +
+            " · Seat " +
+            seat.dataset.seat;
+
+        addMissingPersonOption(person);
+
+        assignmentPerson.value = person;
+        assignmentStatus.value = status;
+
+        assignmentModal.hidden = false;
+        document.body.style.overflow = "hidden";
+
+        assignmentPerson.focus();
+
+    }
+
+    function addMissingPersonOption(person) {
+
+        if (!person) {
+            return;
+        }
+
+        const optionExists = Array.from(
+            assignmentPerson.options
+        ).some(function (option) {
+            return option.value === person;
+        });
+
+        if (!optionExists) {
+
+            const option = document.createElement("option");
+
+            option.value = person;
+            option.textContent = person;
+
+            assignmentPerson.appendChild(option);
+
+        }
+
+    }
+
+    function closeEditor() {
+
+        assignmentModal.hidden = true;
+        document.body.style.overflow = "";
+
+        selectedSeat = null;
+
+    }
+
+    function saveAssignment(event) {
+
+        event.preventDefault();
+
+        if (!selectedSeat) {
+            return;
+        }
+
+        const person = assignmentPerson.value;
+        let status = assignmentStatus.value;
+
+        if (person === "") {
+            status = "unassigned";
+        }
+
+        removeDuplicateAssignment(
+            person,
+            selectedSeat.dataset.seat
+        );
+
+        selectedSeat.dataset.person = person;
+        selectedSeat.dataset.status = status;
+
+        saveAssignments();
+        renderAllSeats();
+        updateSeatCounters();
+
+        selectedLocationText.textContent =
+            person === ""
+                ? getLabDisplayName(selectedSeat.dataset.lab) +
+                  " · Seat " +
+                  selectedSeat.dataset.seat +
+                  " is available"
+                : person +
+                  " · " +
+                  getLabDisplayName(selectedSeat.dataset.lab) +
+                  " · Seat " +
+                  selectedSeat.dataset.seat;
+
+        closeEditor();
+
+    }
+
+    function removeDuplicateAssignment(person, selectedSeatReference) {
+
+        if (
+            person === "" ||
+            person === "I-learning"
+        ) {
+            return;
+        }
+
+        allSeats.forEach(function (seat) {
+
+            const samePerson =
+                seat.dataset.person === person;
+
+            const differentSeat =
+                seat.dataset.seat !== selectedSeatReference;
+
+            if (samePerson && differentSeat) {
+
+                seat.dataset.person = "";
+                seat.dataset.status = "unassigned";
+
+            }
+
+        });
+
+    }
+
+    function clearCurrentAssignment() {
+
+        if (!selectedSeat) {
+            return;
+        }
+
+        selectedSeat.dataset.person = "";
+        selectedSeat.dataset.status = "unassigned";
+
+        saveAssignments();
+        renderAllSeats();
+        updateSeatCounters();
+
+        selectedLocationText.textContent =
+            getLabDisplayName(selectedSeat.dataset.lab) +
+            " · Seat " +
+            selectedSeat.dataset.seat +
+            " is available";
+
+        closeEditor();
+
+    }
+
+    function saveAssignments() {
+
+        const assignments = allSeats.map(function (seat) {
+
+            return {
+                seat: seat.dataset.seat,
+                lab: seat.dataset.lab,
+                person: seat.dataset.person,
+                status: seat.dataset.status
+            };
+
+        });
+
+        localStorage.setItem(
+            "t12LabSeatAssignments",
+            JSON.stringify(assignments)
+        );
+
+    }
+
+    function restoreSavedAssignments() {
+
+        const savedAssignments = localStorage.getItem(
+            "t12LabSeatAssignments"
+        );
+
+        if (!savedAssignments) {
+            return;
+        }
+
+        try {
+
+            const assignments = JSON.parse(savedAssignments);
+
+            assignments.forEach(function (assignment) {
+
+                const matchingSeat = allSeats.find(function (seat) {
+                    return seat.dataset.seat === assignment.seat;
+                });
+
+                if (!matchingSeat) {
+                    return;
+                }
+
+                matchingSeat.dataset.person =
+                    assignment.person || "";
+
+                matchingSeat.dataset.status =
+                    assignment.status || "unassigned";
+
+            });
+
+        } catch (error) {
+
+            console.error(
+                "The saved lab assignments could not be restored.",
+                error
+            );
+
+        }
+
+    }
+
+    initialLabSelect.addEventListener("change", function () {
+
+        showLab(initialLabSelect.value);
+
+    });
+
+    labSelect.addEventListener("change", function () {
+
+        showLab(labSelect.value);
+
+    });
+
+    employeeSelect.addEventListener("change", function () {
+
+        if (employeeSelect.value) {
+            locateSeatByReference(employeeSelect.value);
+        }
+
+    });
+
+    locatePersonBtn.addEventListener("click", function () {
+
+        locateSeatByReference(employeeSelect.value);
+
+    });
+
+    personSearch.addEventListener("input", function () {
+
+        filterPersonnel(personSearch.value);
+
+    });
+
+    personSearch.addEventListener("keydown", function (event) {
+
+        if (event.key !== "Enter") {
+            return;
+        }
+
+        const firstResult = searchResults.querySelector(
+            ".search-result-item"
+        );
+
+        if (firstResult) {
+            firstResult.click();
+        }
+
+    });
+
+    document.addEventListener("click", function (event) {
+
+        const clickedInsideSearch =
+            event.target.closest(".person-search-wrapper");
+
+        if (!clickedInsideSearch) {
+            searchResults.hidden = true;
+        }
+
+    });
+
+    editLayoutBtn.addEventListener("click", toggleEditMode);
+
+    assignmentForm.addEventListener("submit", saveAssignment);
+
+    closeAssignmentModal.addEventListener(
+        "click",
+        closeEditor
+    );
+
+    assignmentModalOverlay.addEventListener(
+        "click",
+        closeEditor
+    );
+
+    clearAssignmentBtn.addEventListener(
+        "click",
+        clearCurrentAssignment
+    );
+
+    assignmentPerson.addEventListener("change", function () {
+
+        if (assignmentPerson.value === "") {
+
+            assignmentStatus.value = "unassigned";
+
+        } else if (
+            assignmentPerson.value === "I-learning"
+        ) {
+
+            assignmentStatus.value = "learning";
+
+        } else if (
+            assignmentStatus.value === "unassigned"
+        ) {
+
+            assignmentStatus.value = "tester";
+
+        }
+
+    });
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Escape" &&
+            !assignmentModal.hidden
+        ) {
+            closeEditor();
+        }
+
+    });
+
+    initializeLabMap();
+
+});
+
+/* ========================================================================== */
+/* T12 PERSONNEL DIRECTORY                                                    */
+/* ========================================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /*
+     * EMPLOYEE NAME = iLearning number
+     * Legacy Person Number = badge number
+     *
+     * The values below come from the personnel information supplied
+     * for the T12 directory.
+     */
+
+    const personnelDirectoryData = [
+
+        // OPERATORS
+
+        {
+            employeeName: "111168",
+            fullName: "Rodvin Castillo Gonzalez",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30004799",
+            lab: "2",
+            category: "operator"
+        },
+        {
+            employeeName: "120187",
+            fullName: "Kevin Sanchez Gonzalez",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30006097",
+            lab: "2",
+            category: "operator"
+        },
+        {
+            employeeName: "118002",
+            fullName: "Johan Cruz",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30005516",
+            lab: "2",
+            category: "operator"
+        },
+        {
+            employeeName: "117390",
+            fullName: "Junior Hernandez",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30005363",
+            lab: "1",
+            category: "operator"
+        },
+        {
+            employeeName: "118011",
+            fullName: "Jose Romero",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30005521",
+            lab: "1",
+            category: "operator"
+        },
+        {
+            employeeName: "92987",
+            fullName: "Isaac Vargas",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30004203",
+            lab: "2",
+            category: "operator"
+        },
+        {
+            employeeName: "89912",
+            fullName: "Jennifer Flores",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30003747",
+            lab: "1",
+            category: "operator"
+        },
+        {
+            employeeName: "90476",
+            fullName: "Manfred Mata",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30003889",
+            lab: "2",
+            category: "operator"
+        },
+        {
+            employeeName: "110153",
+            fullName: "Felix Torres",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30004735",
+            lab: "2",
+            category: "operator"
+        },
+        {
+            employeeName: "118291",
+            fullName: "Dylana Arce",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30005621",
+            lab: "1",
+            category: "operator"
+        },
+        {
+            employeeName: "118969",
+            fullName: "Cristel Stanley",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30005757",
+            lab: "2",
+            category: "operator"
+        },
+        {
+            employeeName: "110479",
+            fullName: "Susana Restrepo",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30004780",
+            lab: "1",
+            category: "operator"
+        },
+        {
+            employeeName: "120189",
+            fullName: "Jose Duarte",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30006098",
+            lab: "2",
+            category: "operator"
+        },
+        {
+            employeeName: "111611",
+            fullName: "Valeria Madrigal",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30004865",
+            lab: "2",
+            category: "operator"
+        },
+        {
+            employeeName: "115100",
+            fullName: "Dorothy Mojica",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30005104",
+            lab: "1",
+            category: "operator"
+        },
+        {
+            employeeName: "120930",
+            fullName: "Geiner Cordero",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30006194",
+            lab: "1",
+            category: "operator"
+        },
+        {
+            employeeName: "120934",
+            fullName: "Ignacio Torrentes Rojas",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30006196",
+            lab: "1",
+            category: "operator"
+        },
+        {
+            employeeName: "118901",
+            fullName: "Anthony Arguedas",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30005745",
+            lab: "2",
+            category: "operator"
+        },
+        {
+            employeeName: "121377",
+            fullName: "Rolando Brenes",
+            jobTitle: "ISV Laboratory Operator",
+            legacyPersonNumber: "30006293",
+            lab: "1",
+            category: "operator"
+        },
+
+        // TECHNICIANS
+
+        {
+            employeeName: "89284",
+            fullName: "Randy Martinez",
+            jobTitle: "R&D System Verification Technician",
+            legacyPersonNumber: "30003674",
+            lab: "1",
+            category: "technician"
+        },
+        {
+            employeeName: "20337",
+            fullName: "Jose Sanchez",
+            jobTitle: "R&D System Verification Technician",
+            legacyPersonNumber: "20455855",
+            lab: "1",
+            category: "technician"
+        },
+        {
+            employeeName: "110828",
+            fullName: "María Calderón",
+            jobTitle: "R&D System Verification Technician",
+            legacyPersonNumber: "30004903",
+            lab: "1",
+            category: "technician"
+        },
+        {
+            employeeName: "97989",
+            fullName: "Joshua Núñez",
+            jobTitle: "R&D System Verification Technician",
+            legacyPersonNumber: "30004668",
+            lab: "2",
+            category: "technician"
+        },
+        {
+            employeeName: "110823",
+            fullName: "Kendy Miranda",
+            jobTitle: "R&D System Verification Technician",
+            legacyPersonNumber: "30004902",
+            lab: "2",
+            category: "technician"
+        },
+        {
+            employeeName: "47441",
+            fullName: "Aaron Carballo",
+            jobTitle: "R&D System Verification Technician",
+            legacyPersonNumber: "30001020",
+            lab: "2",
+            category: "technician"
+        },
+
+        // SUPERVISOR
+
+        {
+            employeeName: "32958",
+            fullName: "Iveth Arredondo Vega",
+            jobTitle: "Supervisor",
+            legacyPersonNumber: "30000311",
+            lab: "2",
+            category: "supervisor"
+        }
+
+    ];
+
+    const openDirectoryButton = document.getElementById(
+        "openPersonnelDirectoryBtn"
+    );
+
+    const closeDirectoryButton = document.getElementById(
+        "closePersonnelDirectoryBtn"
+    );
+
+    const personnelWelcomeCard = document.getElementById(
+        "personnelWelcomeCard"
+    );
+
+    const personnelDirectoryApp = document.getElementById(
+        "personnelDirectoryApp"
+    );
+
+    const roleFilter = document.getElementById(
+        "personnelRoleFilter"
+    );
+
+    const labFilter = document.getElementById(
+        "personnelLabFilter"
+    );
+
+    const nameSearch = document.getElementById(
+        "personnelNameSearch"
+    );
+
+    const clearSearchButton = document.getElementById(
+        "clearPersonnelSearchBtn"
+    );
+
+    const employeeSelect = document.getElementById(
+        "personnelEmployeeSelect"
+    );
+
+    const nameResults = document.getElementById(
+        "personnelNameResults"
+    );
+
+    const resultSummary = document.getElementById(
+        "personnelResultSummary"
+    );
+
+    const emptyState = document.getElementById(
+        "personnelEmptyState"
+    );
+
+    const noResultsState = document.getElementById(
+        "personnelNoResults"
+    );
+
+    const resetFiltersButton = document.getElementById(
+        "resetPersonnelFiltersBtn"
+    );
+
+    const profileCard = document.getElementById(
+        "personnelProfileCard"
+    );
+
+    const closeProfileButton = document.getElementById(
+        "closePersonnelProfileBtn"
+    );
+
+    const toggleSensitiveButton = document.getElementById(
+        "toggleSensitiveDataBtn"
+    );
+
+    const profileAvatar = document.getElementById(
+        "personnelAvatar"
+    );
+
+    const profileRoleBadge = document.getElementById(
+        "personnelRoleBadge"
+    );
+
+    const profileName = document.getElementById(
+        "personnelProfileName"
+    );
+
+    const profileSubtitle = document.getElementById(
+        "personnelProfileJobTitle"
+    );
+
+    const profileEmployeeNumber = document.getElementById(
+        "personnelEmployeeNumber"
+    );
+
+    const profileFullName = document.getElementById(
+        "personnelFullName"
+    );
+
+    const profileJobTitle = document.getElementById(
+        "personnelJobTitle"
+    );
+
+    const profileLegacyNumber = document.getElementById(
+        "personnelLegacyNumber"
+    );
+
+    const profileLab = document.getElementById(
+        "personnelLab"
+    );
+
+    let currentlyFilteredPersonnel = [];
+    let selectedPersonnelIndex = null;
+
+    const categoryLabels = {
+        operator: "Operator",
+        technician: "Technician",
+        supervisor: "Supervisor"
+    };
+
+    function normalizeSearchValue(value) {
+
+        return value
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .trim();
+
+    }
+
+    function getInitials(fullName) {
+
+        const nameParts = fullName
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean);
+
+        if (nameParts.length === 0) {
+            return "--";
+        }
+
+        if (nameParts.length === 1) {
+            return nameParts[0].slice(0, 2).toUpperCase();
+        }
+
+        return (
+            nameParts[0][0] +
+            nameParts[nameParts.length - 1][0]
+        ).toUpperCase();
+
+    }
+
+    function getFilteredPersonnel() {
+
+        const selectedRole = roleFilter.value;
+        const selectedLab = labFilter.value;
+        const normalizedSearch = normalizeSearchValue(
+            nameSearch.value
+        );
+
+        return personnelDirectoryData
+            .map(function (person, originalIndex) {
+
+                return {
+                    person: person,
+                    originalIndex: originalIndex
+                };
+
+            })
+            .filter(function (entry) {
+
+                const person = entry.person;
+
+                const roleMatches =
+                    selectedRole === "all" ||
+                    person.category === selectedRole;
+
+                const labMatches =
+                    selectedLab === "all" ||
+                    person.lab === selectedLab;
+
+                const searchableText = normalizeSearchValue(
+                    person.fullName +
+                    " " +
+                    person.jobTitle
+                );
+
+                const nameMatches =
+                    normalizedSearch === "" ||
+                    searchableText.includes(normalizedSearch);
+
+                return roleMatches && labMatches && nameMatches;
+
+            })
+            .sort(function (entryA, entryB) {
+
+                return entryA.person.fullName.localeCompare(
+                    entryB.person.fullName
+                );
+
+            });
+
+    }
+
+    function updateDirectoryResults() {
+
+        currentlyFilteredPersonnel = getFilteredPersonnel();
+
+        const resultCount = currentlyFilteredPersonnel.length;
+
+        resultSummary.textContent =
+            resultCount === 1
+                ? "1 person matches the current selection."
+                : resultCount +
+                  " people match the current selection.";
+
+        clearSearchButton.hidden =
+            nameSearch.value.trim() === "";
+
+        populateEmployeeDropdown();
+        renderNameResultButtons();
+
+        if (resultCount === 0) {
+
+            emptyState.hidden = true;
+            profileCard.hidden = true;
+            noResultsState.hidden = false;
+            employeeSelect.disabled = true;
+
+            return;
+
+        }
+
+        employeeSelect.disabled = false;
+        noResultsState.hidden = true;
+
+        if (profileCard.hidden) {
+            emptyState.hidden = false;
+        }
+
+    }
+
+    function populateEmployeeDropdown() {
+
+        employeeSelect.innerHTML =
+            '<option value="">Select a person</option>';
+
+        currentlyFilteredPersonnel.forEach(function (entry) {
+
+            const option = document.createElement("option");
+
+            option.value = String(entry.originalIndex);
+
+            option.textContent =
+                entry.person.fullName +
+                " — " +
+                categoryLabels[entry.person.category];
+
+            employeeSelect.appendChild(option);
+
+        });
+
+        if (
+            selectedPersonnelIndex !== null &&
+            currentlyFilteredPersonnel.some(function (entry) {
+                return entry.originalIndex === selectedPersonnelIndex;
+            })
+        ) {
+
+            employeeSelect.value = String(
+                selectedPersonnelIndex
+            );
+
+        } else {
+
+            employeeSelect.value = "";
+
+        }
+
+    }
+
+    function renderNameResultButtons() {
+
+        nameResults.innerHTML = "";
+
+        /*
+         * Name shortcut buttons are displayed only when the user
+         * types in the search bar. Otherwise, the dropdown remains
+         * the main selection method.
+         */
+
+        if (
+            nameSearch.value.trim() === "" ||
+            currentlyFilteredPersonnel.length === 0
+        ) {
+
+            nameResults.hidden = true;
+            return;
+
+        }
+
+        currentlyFilteredPersonnel.forEach(function (entry) {
+
+            const resultButton = document.createElement("button");
+
+            resultButton.type = "button";
+            resultButton.className = "personnel-result-button";
+
+            const resultDot = document.createElement("span");
+
+            const resultName = document.createTextNode(
+                entry.person.fullName
+            );
+
+            resultButton.appendChild(resultDot);
+            resultButton.appendChild(resultName);
+
+            resultButton.addEventListener("click", function () {
+
+                displayPersonnelProfile(entry.originalIndex);
+
+            });
+
+            nameResults.appendChild(resultButton);
+
+        });
+
+        nameResults.hidden = false;
+
+    }
+
+    function displayPersonnelProfile(personIndex) {
+
+        const person = personnelDirectoryData[personIndex];
+
+        if (!person) {
+            return;
+        }
+
+        selectedPersonnelIndex = personIndex;
+
+        profileAvatar.textContent = getInitials(person.fullName);
+
+        profileRoleBadge.textContent =
+            categoryLabels[person.category];
+
+        profileRoleBadge.className =
+            "personnel-role-badge role-" +
+            person.category;
+
+        profileName.textContent = person.fullName;
+        profileSubtitle.textContent = person.jobTitle;
+
+        profileEmployeeNumber.textContent =
+            person.employeeName || "Not provided";
+
+        profileFullName.textContent =
+            person.fullName || "Not provided";
+
+        profileJobTitle.textContent =
+            person.jobTitle || "Not provided";
+
+        profileLegacyNumber.textContent =
+            person.legacyPersonNumber || "Not provided";
+
+        profileLab.textContent =
+            person.lab
+                ? "Lab " + person.lab
+                : "Not provided";
+
+        profileCard.classList.remove(
+            "show-sensitive-data"
+        );
+
+        toggleSensitiveButton.setAttribute(
+            "aria-pressed",
+            "false"
+        );
+
+        toggleSensitiveButton.lastChild.textContent =
+            " Show ID Numbers";
+
+        employeeSelect.value = String(personIndex);
+
+        emptyState.hidden = true;
+        noResultsState.hidden = true;
+        profileCard.hidden = false;
+
+        window.setTimeout(function () {
+
+            profileCard.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+
+        }, 80);
+
+    }
+
+    function closePersonnelProfile() {
+
+        selectedPersonnelIndex = null;
+
+        profileCard.hidden = true;
+        profileCard.classList.remove(
+            "show-sensitive-data"
+        );
+
+        employeeSelect.value = "";
+
+        toggleSensitiveButton.setAttribute(
+            "aria-pressed",
+            "false"
+        );
+
+        toggleSensitiveButton.lastChild.textContent =
+            " Show ID Numbers";
+
+        if (currentlyFilteredPersonnel.length > 0) {
+            emptyState.hidden = false;
+        }
+
+    }
+
+    function openPersonnelDirectory() {
+
+        personnelWelcomeCard.hidden = true;
+        personnelDirectoryApp.hidden = false;
+
+        openDirectoryButton.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+
+        updateDirectoryResults();
+
+        window.setTimeout(function () {
+
+            personnelDirectoryApp.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }, 80);
+
+    }
+
+    function closePersonnelDirectory() {
+
+        personnelDirectoryApp.hidden = true;
+        personnelWelcomeCard.hidden = false;
+
+        openDirectoryButton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        closePersonnelProfile();
+
+        roleFilter.value = "all";
+        labFilter.value = "all";
+        nameSearch.value = "";
+
+        nameResults.hidden = true;
+        clearSearchButton.hidden = true;
+
+        window.setTimeout(function () {
+
+            personnelWelcomeCard.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }, 80);
+
+    }
+
+    function resetPersonnelFilters() {
+
+        roleFilter.value = "all";
+        labFilter.value = "all";
+        nameSearch.value = "";
+
+        closePersonnelProfile();
+        updateDirectoryResults();
+
+        nameSearch.focus();
+
+    }
+
+    function toggleSensitiveInformation() {
+
+        const currentlyVisible = profileCard.classList.toggle(
+            "show-sensitive-data"
+        );
+
+        toggleSensitiveButton.setAttribute(
+            "aria-pressed",
+            String(currentlyVisible)
+        );
+
+        toggleSensitiveButton.lastChild.textContent =
+            currentlyVisible
+                ? " Hide ID Numbers"
+                : " Show ID Numbers";
+
+    }
+
+    openDirectoryButton.addEventListener(
+        "click",
+        openPersonnelDirectory
+    );
+
+    closeDirectoryButton.addEventListener(
+        "click",
+        closePersonnelDirectory
+    );
+
+    roleFilter.addEventListener("change", function () {
+
+        closePersonnelProfile();
+        updateDirectoryResults();
+
+    });
+
+    labFilter.addEventListener("change", function () {
+
+        closePersonnelProfile();
+        updateDirectoryResults();
+
+    });
+
+    nameSearch.addEventListener("input", function () {
+
+        closePersonnelProfile();
+        updateDirectoryResults();
+
+    });
+
+    clearSearchButton.addEventListener("click", function () {
+
+        nameSearch.value = "";
+        closePersonnelProfile();
+        updateDirectoryResults();
+        nameSearch.focus();
+
+    });
+
+    employeeSelect.addEventListener("change", function () {
+
+        if (employeeSelect.value === "") {
+
+            closePersonnelProfile();
+            return;
+
+        }
+
+        displayPersonnelProfile(
+            Number(employeeSelect.value)
+        );
+
+    });
+
+    closeProfileButton.addEventListener(
+        "click",
+        closePersonnelProfile
+    );
+
+    resetFiltersButton.addEventListener(
+        "click",
+        resetPersonnelFilters
+    );
+
+    toggleSensitiveButton.addEventListener(
+        "click",
+        toggleSensitiveInformation
+    );
+
+});

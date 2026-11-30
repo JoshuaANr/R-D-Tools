@@ -1,10 +1,17 @@
 :root{
 
---bg:#F7F6F2;
---border:#E6E5E0;
+--bg:#F3F7FB;
+
+--primary:#005BAA;
+--primary-dark:#004B8D;
+--primary-light:#EAF3FC;
+
+--border:#D7E3F1;
+
 --text:#151515;
---muted:#757575;
---white:#fff;
+--muted:#6E7680;
+
+--white:#FFFFFF;
 
 --ease:cubic-bezier(.22,1,.36,1);
 
@@ -31,12 +38,19 @@ color:inherit;
 
 .navbar{
 height:80px;
-background:rgba(247,246,242,.95);
+background:#e8f0f8;
 backdrop-filter:blur(12px);
-border-bottom:1px solid var(--border);
+border-bottom:none;
 position:sticky;
 top:0;
 z-index:1000;
+
+.logo,
+.nav-menu a,
+.nav-item>a,
+.main{
+    color:rgb(0, 0, 0);
+}
 }
 
 .nav-container{

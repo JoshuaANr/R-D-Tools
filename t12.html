@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>R&D Library Tools</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/t12.css">
+<link rel="icon" href="img/ICU-MainMenu.png" />
+</head>
+<body>
+
+<!-- Navbar -->
+
+<header class="navbar">
+
+  <div class="nav-container">
+
+    <a href="#" class="logo">
+      R&D Tools
+    </a>
+
+    <nav class="nav-menu">
+
+      <div class="nav-item mega-trigger">
+
+        <a href="informationTools.html">Tools</a>
+
+        <div class="mega-menu">
+
+          <div class="mega-grid">
+
+            <div class="mega-column">
+              <span class="mega-label">ENGINEERING RESOURCES</span>
+
+              <a href="https://icumed-my.sharepoint.com/:x:/r/personal/joshua_nunez_icumed_com/Documents/ICU%20Tools/Excel%20Tools/System%20Verification%20Tester%20Performance%20Scorecard%20Formal.xlsx?d=w65a2dbbd087e4bc3b61a29910575dcdf&csf=1&web=1&e=MOBr93" class="mega-link">
+                Performance Overview
+                <span>View test metrics.</span>
+              </a>
+
+              <a href="informationTools.html#profile-chambers" class="mega-link">
+                Chamber Profile
+                <span>Review chamber data.</span>
+              </a>
+
+              <a href="#" class="mega-link">
+                Sphere References
+                <span>Access sphere specs.</span>
+              </a>
+            </div>
+
+            <div class="mega-column">
+              <span class="mega-label">ADDITIONAL FEATURES</span>
+
+              <a href="https://icumed-my.sharepoint.com/:x:/r/personal/joshua_nunez_icumed_com/Documents/ICU%20Tools/Excel%20Tools/Volume%20Verification%20Tool.xlsx?d=w4e71d1e8f1c84044acd4759ef28ba047&csf=1&web=1&e=QL2fQZ" class="mega-link">
+                Volume Error
+                <span>Calculate delivery error.</span>
+              </a>
+
+              <a href="informationTools.html#sample-analyzer" class="mega-link">
+                Sample Impact Analyzer
+                <span>Detect statistical outliers and evaluate sample impact.</span>
+              </a>
+
+            </div>
+
+          </div>
+
+          <div class="mega-footer">
+            <p>Centralized tools for verification and analysis.</p>
+            <button>→</button>
+          </div>
+
+        </div>
+      </div>
+
+      <a href="t12.html">T12</a>
+
+      <div class="nav-item mega-trigger">
+
+        <a href="analysisExcel.html">Excel</a>
+
+        <div class="mega-menu">
+
+          <div class="mega-grid">
+
+            <div class="mega-column">
+              <span class="mega-label">EXCELS</span>
+
+              <a href="https://icumed-my.sharepoint.com/:x:/r/personal/joshua_nunez_icumed_com/Documents/ICU%20Tools/Excel%20Tools/AAMI%20TIR101%20CADD%20Data%20Analysis%20Spreadsheet%20High%20Volume%20Set%20(21-7365-24)%20Any%20Condition%20Any%20Rate%20mL-hr%20Summary%20Results.xlsx?d=w33476933652d4176961caa030ae64098&csf=1&web=1&e=OZBUzb" class="mega-link">
+                Spreadsheet
+                <span>General calculations and data review.</span>
+              </a>
+
+              <a href="https://icumed-my.sharepoint.com/:x:/r/personal/joshua_nunez_icumed_com/Documents/ICU%20Tools/Excel%20Tools/Analisys%20Template%20Plots%20(Rate%20Instantaneous%20-%20Mass%20vs%20Time).xlsx?d=w50d420ad5a174cac88cb329075dbb056&csf=1&web=1&e=stC5cm" class="mega-link">
+                Instantaneous Rate
+                <span>Analyze delivery rate trends.</span>
+              </a>
+            </div>
+
+            <div class="mega-column">
+              <span class="mega-label">MORE</span>
+
+              <a href="https://icumed-my.sharepoint.com/:x:/r/personal/joshua_nunez_icumed_com/Documents/ICU%20Tools/Excel%20Tools/Volume%20Verification%20Tool.xlsx?d=w4e71d1e8f1c84044acd4759ef28ba047&csf=1&web=1&e=2pSoza" class="mega-link">
+                Volume Error Verification
+                <span>Verify delivery accuracy.</span>
+              </a>
+
+              <a href="#" class="mega-link">
+                More Tools
+                <span>New resources in development.</span>
+              </a>
+            </div>
+
+          </div>
+
+          <div class="mega-footer">
+            <p>Explore excel and calculation tools.</p>
+            <button>→</button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <a href="concerns.html">Shift Concerns</a>
+
+    </nav>
+
+    <div class="nav-actions">
+
+      <select class="lang-select">
+        <option>EN</option>
+        <option>ES</option>
+      </select>
+
+      <a href="index.html" class="main">
+        Main
+      </a>
+
+      <a href="https://teams.microsoft.com/l/chat/0/0?users=joshua.nunez@icumed.com" class="btn-primary">
+        Get in Touch
+      </a>
+
+    </div>
+
+  </div>
+
+</header>
+
+<!-- -------------------------------------------------------------------------------------------------------------------------- -->
+
+<!-- LAB SEATING MAP -->
+<section class="how-it-works lab-map-section" id="lab-seating-map">
+
+  <div class="section-header">
+
+    <span class="eyebrow">
+      Lab Seating Map
+    </span>
+
+    <p class="lab-section-description">
+      Select a laboratory to view the seating layout, locate personnel,
+      and manage seat assignments.
+    </p>
+
+  </div>
+
+  <!-- Initial lab selector -->
+  <div class="lab-welcome-card" id="labWelcomeCard">
+
+    <div class="lab-welcome-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h2M13 10h2M9 14h2M13 14h2M10 21v-3h4v3"/>
+      </svg>
+    </div>
+
+    <span class="lab-card-label">T12 LABORATORY DIRECTORY</span>
+
+    <h2>Select a laboratory</h2>
+
+    <p>
+      The floor plans remain hidden until a laboratory is selected.
+    </p>
+
+    <div class="initial-selector-container">
+
+      <label for="initialLabSelect">Laboratory</label>
+
+      <select id="initialLabSelect" class="lab-control-select">
+        <option value="">Select a Lab</option>
+        <option value="lab1">Lab 1</option>
+        <option value="lab2">Lab 2</option>
+      </select>
+
+    </div>
+
+  </div>
+
+  <!-- Main application -->
+  <div class="lab-directory-app" id="labDirectoryApp" hidden>
+
+    <!-- Toolbar -->
+    <div class="lab-toolbar">
+
+      <div class="toolbar-heading">
+
+        <span class="lab-card-label">INTERACTIVE FLOOR PLAN</span>
+
+        <h2 id="activeLabTitle">Lab 1</h2>
+
+        <p id="activeLabSubtitle">
+          Select a person to highlight the assigned location.
+        </p>
+
+      </div>
+
+      <div class="toolbar-controls">
+
+        <div class="lab-field">
+
+          <label for="labSelect">Laboratory</label>
+
+          <select id="labSelect" class="lab-control-select">
+            <option value="lab1">Lab 1</option>
+            <option value="lab2">Lab 2</option>
+          </select>
+
+        </div>
+
+        <div class="lab-field person-search-field">
+
+          <label for="personSearch">Search personnel</label>
+
+          <div class="person-search-wrapper">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+
+            <input
+              type="text"
+              id="personSearch"
+              placeholder="Type a name..."
+              autocomplete="off"
+            >
+
+            <div
+              class="search-results"
+              id="searchResults"
+              hidden
+            ></div>
+
+          </div>
+
+        </div>
+
+        <div class="lab-field">
+
+          <label for="employeeSelect">Locate employee</label>
+
+          <select id="employeeSelect" class="lab-control-select">
+            <option value="">Select a person</option>
+          </select>
+
+        </div>
+
+        <button
+          type="button"
+          class="locate-person-btn"
+          id="locatePersonBtn"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="2.5"></circle>
+          </svg>
+
+          Locate
+        </button>
+
+        <button
+          type="button"
+          class="edit-layout-btn"
+          id="editLayoutBtn"
+          aria-pressed="false"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
+          </svg>
+
+          Edit Assignments
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Information strip -->
+    <div class="lab-information-strip">
+
+      <div class="active-location-card" id="activeLocationCard">
+
+        <div class="location-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="2.5"></circle>
+          </svg>
+        </div>
+
+        <div>
+          <span>Selected location</span>
+          <strong id="selectedLocationText">
+            Select a person from the list
+          </strong>
+        </div>
+
+      </div>
+
+      <div class="status-legend">
+
+        <span class="legend-title">Status</span>
+
+        <span class="legend-item">
+          <span class="legend-dot status-tester"></span>
+          Tester
+        </span>
+
+        <span class="legend-item">
+          <span class="legend-dot status-trainer"></span>
+          Technician
+        </span>
+
+        <span class="legend-item">
+          <span class="legend-dot status-learning"></span>
+          i-Learning
+        </span>
+
+        <span class="legend-item">
+          <span class="legend-dot status-away"></span>
+          Supervisor
+        </span>
+
+        <span class="legend-item">
+          <span class="legend-dot status-unassigned"></span>
+          Unassigned
+        </span>
+
+      </div>
+
+    </div>
+
+    <!-- Plans -->
+    <div class="floor-plan-viewport" id="floorPlanViewport">
+
+      <!-- LAB 1 -->
+      <div class="floor-plan lab-one-plan" id="lab1Plan">
+
+        <div class="lab-plan-header">
+          <div>
+            <span>FLOOR PLAN</span>
+            <h3>Lab 1</h3>
+          </div>
+
+          <span class="seat-count" id="lab1SeatCount"></span>
+        </div>
+
+        <div class="plan-canvas lab1-canvas">
+
+          <div class="lab-room-label">LAB 1</div>
+
+          <!-- Top long bench -->
+          <div class="bench lab1-top-bench">
+
+            <div
+              class="seat"
+              data-lab="lab1"
+              data-seat="L1-01"
+              data-person="Randy"
+              data-status="technician"
+            ></div>
+
+            <div
+              class="seat"
+              data-lab="lab1"
+              data-seat="L1-02"
+              data-person="Fernanda"
+              data-status="technician"
+            ></div>
+
+            <div
+              class="seat"
+              data-lab="lab1"
+              data-seat="L1-03"
+              data-person="Jose"
+              data-status="technician"
+            ></div>
+
+            <div
+              class="seat"
+              data-lab="lab1"
+              data-seat="L1-04"
+              data-person="I-learning"
+              data-status="learning"
+            ></div>
+
+          </div>
+
+          <!-- Left wall seats -->
+          <div
+            class="seat wall-seat lab1-geiner"
+            data-lab="lab1"
+            data-seat="L1-05"
+            data-person="Geiner"
+            data-status="tester"
+          ></div>
+
+          <div
+            class="seat wall-seat lab1-junior"
+            data-lab="lab1"
+            data-seat="L1-06"
+            data-person="Junior"
+            data-status="tester"
+          ></div>
+
+          <!-- First vertical bench -->
+
+          <div class="bench vertical-bench lab1-left-bench">
+
+            <div
+              class="seat"
+              data-lab="lab1"
+              data-seat="L2-10"
+              data-person="Susana"
+              data-status="tester"
+            ></div>
+
+            <div
+              class="seat"
+              data-lab="lab1"
+              data-seat="L1-09"
+              data-person="Alejandro"
+              data-status="tester"
+            ></div>
+
+          </div>
+
+          <!-- Center seat -->
+          <div
+              class="seat floating-seat lab1-rolando"
+              data-lab="lab1"
+              data-seat="L1-07"
+              data-person="Rolando"
+              data-status="tester"
+            ></div>
+
+          <div
+            class="seat floating-seat lab1-dorothy"
+            data-lab="lab1"
+            data-seat="L1-10"
+            data-person="Dorothy"
+            data-status="tester"
+          ></div>
+
+          <!-- Second vertical bench -->
+          <div class="bench vertical-bench lab1-center-bench">
+
+            <div
+              class="seat"
+              data-lab="lab1"
+              data-seat="L1-11"
+              data-person="Dylana"
+              data-status="tester"
+            ></div>
+
+            <div
+              class="seat"
+              data-lab="lab1"
+              data-seat="L1-12"
+              data-person="Ignacio"
+              data-status="tester"
+            ></div>
+
+          </div>  
+
+          <!-- L-shaped workstation -->
+          <div class="l-workstation">
+            <div class="l-workstation-vertical"></div>
+            
+            <!-- Right side seat -->
+            <div
+              class="seat workstation-jennifer"
+              data-lab="lab1"
+              data-seat="L1-13"
+              data-person="Jennifer"
+              data-status="tester"
+            ></div>
+
+            <div class="l-workstation-horizontal"></div>
+
+            <div
+              class="seat workstation-seat"
+              data-lab="lab1"
+              data-seat="L1-14"
+              data-person=""
+              data-status="unassigned"
+            ></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- LAB 2 -->
+      <div class="floor-plan lab-two-plan" id="lab2Plan" hidden>
+
+        <div class="lab-plan-header">
+
+          <div>
+            <span>FLOOR PLAN</span>
+            <h3>Lab 2</h3>
+          </div>
+
+          <span class="seat-count" id="lab2SeatCount"></span>
+
+        </div>
+
+        <div class="plan-canvas lab2-canvas">
+
+          <div class="lab-room-label">LAB 2</div>
+
+          <!-- Top bench -->
+          <div class="bench lab2-top-bench">
+
+            <div
+              class="seat"
+              data-lab="lab2"
+              data-seat="L2-01"
+              data-person="Kendy"
+              data-status="technician"
+            ></div>
+
+            <div
+              class="seat"
+              data-lab="lab2"
+              data-seat="L2-02"
+              data-person="Felix"
+              data-status="trainer"
+            ></div>
+
+            <div
+              class="seat"
+              data-lab="lab2"
+              data-seat="L2-03"
+              data-person="I-learning"
+              data-status="learning"
+            ></div>
+
+          </div>
+
+          <!-- Left bench -->
+          <div class="bench lab2-left-bench">
+
+            <div
+              class="seat seat-aaron"
+              data-lab="lab2"
+              data-seat="L2-04"
+              data-person="Aaron"
+              data-status="technician"
+            ></div>
+
+            <div
+              class="seat seat-mauricio"
+              data-lab="lab2"
+              data-seat="L2-05"
+              data-person="Mauricio"
+              data-status="tester"
+            ></div>
+
+            <div
+              class="seat seat-iveth"
+              data-lab="lab2"
+              data-seat="L2-06"
+              data-person="Iveth"
+              data-status="supervisor"
+            ></div>
+
+            <div
+              class="seat seat-joshua"
+              data-lab="lab2"
+              data-seat="L2-07"
+              data-person="Joshua"
+              data-status="technician"
+            ></div>
+
+            <div
+              class="seat seat-kevin"
+              data-lab="lab2"
+              data-seat="L2-08"
+              data-person="Kevin"
+              data-status="tester"
+            ></div>
+
+          </div>
+
+          <!-- Center bench -->
+          <div class="bench lab2-center-bench">
+
+            <div
+              class="seat"
+              data-lab="lab2"
+              data-seat="L2-09"
+              data-person="Anthony"
+              data-status="tester"
+            ></div>
+
+            <div
+              class="seat"
+              data-lab="lab2"
+              data-seat="L1-08"
+              data-person="Omar"
+              data-status="tester"
+            ></div>
+
+            <div
+              class="seat"
+              data-lab="lab2"
+              data-seat="L2-11"
+              data-person="Alberto"
+              data-status="tester"
+            ></div>
+
+            <div
+              class="seat"
+              data-lab="lab2"
+              data-seat="L2-12"
+              data-person="Isaac"
+              data-status="tester"
+            ></div>
+
+          </div>
+
+          <!-- Right bench -->
+          <div class="bench lab2-right-bench">
+
+            <div
+              class="seat"
+              data-lab="lab2"
+              data-seat="L2-13"
+              data-person="Valeria"
+              data-status="tester"
+            ></div>
+
+            <div
+              class="seat"
+              data-lab="lab2"
+              data-seat="L2-14"
+              data-person="Manfred"
+              data-status="tester"
+            ></div>
+
+            <div
+              class="seat"
+              data-lab="lab2"
+              data-seat="L2-15"
+              data-person="Cristel"
+              data-status="tester"
+            ></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="map-help-message">
+
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 11v5"></path>
+        <path d="M12 8h.01"></path>
+      </svg>
+
+      <p>
+        Use <strong>Edit Assignments</strong> to select a seat and change
+        the assigned person or availability status.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ====================================================================== -->
+<!-- T12 PERSONNEL DIRECTORY                                                -->
+<!-- ====================================================================== -->
+
+<section class="personnel-directory-section" id="personnel-directory">
+
+  <div class="personnel-section-header">
+
+    <span class="personnel-eyebrow">
+      T12 Personnel Directory
+    </span>
+
+    <h2>Personnel information when you need it.</h2>
+
+    <p>
+      Search laboratory operators, R&amp;D system verification technicians,
+      and laboratory supervision without displaying personnel information
+      until a specific person is selected.
+    </p>
+
+  </div>
+
+  <!-- Initial closed state -->
+  <div class="personnel-welcome-card" id="personnelWelcomeCard">
+
+    <div class="personnel-welcome-icon" aria-hidden="true">
+
+      <svg viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3"></circle>
+        <path d="M3.5 19c.6-4 2.4-6 5.5-6s4.9 2 5.5 6"></path>
+        <path d="M16 8h5"></path>
+        <path d="M16 12h5"></path>
+        <path d="M17 16h4"></path>
+      </svg>
+
+    </div>
+
+    <span class="personnel-small-label">
+      T12 PERSONNEL INFORMATION
+    </span>
+
+    <h3>Personnel Directory</h3>
+
+    <p>
+      Personnel details remain hidden until the directory is opened
+      and a person is selected.
+    </p>
+
+    <button
+      type="button"
+      class="open-personnel-directory-btn"
+      id="openPersonnelDirectoryBtn"
+      aria-expanded="false"
+      aria-controls="personnelDirectoryApp"
+    >
+
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="9" cy="8" r="3"></circle>
+        <path d="M3.5 19c.6-4 2.4-6 5.5-6s4.9 2 5.5 6"></path>
+        <path d="M16 8h5"></path>
+        <path d="M16 12h5"></path>
+        <path d="M17 16h4"></path>
+      </svg>
+
+      Open Personnel Directory
+
+    </button>
+
+  </div>
+
+  <!-- Directory application -->
+  <div
+    class="personnel-directory-app"
+    id="personnelDirectoryApp"
+    hidden
+  >
+
+    <div class="personnel-directory-toolbar">
+
+      <div class="personnel-toolbar-heading">
+
+        <span class="personnel-small-label">
+          PERSONNEL DIRECTORY
+        </span>
+
+        <h3>Find a team member</h3>
+
+        <p id="personnelResultSummary">
+          Select filters or search by name.
+        </p>
+
+      </div>
+
+      <button
+        type="button"
+        class="close-directory-btn"
+        id="closePersonnelDirectoryBtn"
+      >
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 6 12 12"></path>
+          <path d="M18 6 6 18"></path>
+        </svg>
+
+        Close Directory
+
+      </button>
+
+    </div>
+
+    <!-- Filters -->
+    <div class="personnel-filter-panel">
+
+      <div class="personnel-filter-field">
+
+        <label for="personnelRoleFilter">
+          Personnel Type
+        </label>
+
+        <select
+          id="personnelRoleFilter"
+          class="personnel-control"
+        >
+          <option value="all">All Personnel</option>
+          <option value="operator">Operators</option>
+          <option value="technician">Technicians</option>
+          <option value="supervisor">Supervisor</option>
+        </select>
+
+      </div>
+
+      <div class="personnel-filter-field">
+
+        <label for="personnelLabFilter">
+          Laboratory
+        </label>
+
+        <select
+          id="personnelLabFilter"
+          class="personnel-control"
+        >
+          <option value="all">All Labs</option>
+          <option value="1">Lab 1</option>
+          <option value="2">Lab 2</option>
+        </select>
+
+      </div>
+
+      <div class="personnel-filter-field personnel-name-search-field">
+
+        <label for="personnelNameSearch">
+          Search by Name
+        </label>
+
+        <div class="personnel-search-input-wrapper">
+
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4-4"></path>
+          </svg>
+
+          <input
+            type="search"
+            id="personnelNameSearch"
+            class="personnel-control"
+            placeholder="Type a name..."
+            autocomplete="off"
+          >
+
+          <button
+            type="button"
+            class="clear-personnel-search-btn"
+            id="clearPersonnelSearchBtn"
+            aria-label="Clear personnel search"
+            hidden
+          >
+            ×
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="personnel-filter-field personnel-select-field">
+
+        <label for="personnelEmployeeSelect">
+          Select Person
+        </label>
+
+        <select
+          id="personnelEmployeeSelect"
+          class="personnel-control"
+        >
+          <option value="">Select a person</option>
+        </select>
+
+      </div>
+
+    </div>
+
+    <!-- Filter result names -->
+    <div
+      class="personnel-name-results"
+      id="personnelNameResults"
+      hidden
+    ></div>
+
+    <!-- Empty state before selecting someone -->
+    <div
+      class="personnel-empty-state"
+      id="personnelEmptyState"
+    >
+
+      <div class="personnel-empty-icon" aria-hidden="true">
+
+        <svg viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="3"></circle>
+          <path d="M3.5 19c.6-4 2.4-6 5.5-6s4.9 2 5.5 6"></path>
+          <circle cx="17.5" cy="14.5" r="3.5"></circle>
+          <path d="m20 17 2 2"></path>
+        </svg>
+
+      </div>
+
+      <h4>No personnel details selected</h4>
+
+      <p>
+        Use the filters, search field, or person list to select a
+        team member. Information will appear only after selection.
+      </p>
+
+    </div>
+
+    <!-- No results state -->
+    <div
+      class="personnel-no-results"
+      id="personnelNoResults"
+      hidden
+    >
+
+      <h4>No matching personnel found</h4>
+
+      <p>
+        Try another name, personnel type, or laboratory.
+      </p>
+
+      <button
+        type="button"
+        id="resetPersonnelFiltersBtn"
+      >
+        Reset Filters
+      </button>
+
+    </div>
+
+    <!-- Selected employee card -->
+    <article
+      class="personnel-profile-card"
+      id="personnelProfileCard"
+      aria-live="polite"
+      hidden
+    >
+
+      <div class="personnel-profile-header">
+
+        <div class="personnel-avatar" id="personnelAvatar">
+          --
+        </div>
+
+        <div class="personnel-profile-identity">
+
+          <span
+            class="personnel-role-badge"
+            id="personnelRoleBadge"
+          >
+            Personnel
+          </span>
+
+          <h3 id="personnelProfileName">
+            Employee Name
+          </h3>
+
+          <p id="personnelProfileJobTitle">
+            Job title
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          class="close-profile-btn"
+          id="closePersonnelProfileBtn"
+          aria-label="Close personnel information"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <div class="personnel-profile-grid">
+
+        <div class="personnel-information-item">
+
+          <span class="personnel-information-label">
+            EMPLOYEE NAME
+          </span>
+
+          <strong
+            class="sensitive-information"
+            id="personnelEmployeeNumber"
+          >
+            Not available
+          </strong>
+
+          <span class="personnel-information-description">
+            iLearning number
+          </span>
+
+        </div>
+
+        <div class="personnel-information-item">
+
+          <span class="personnel-information-label">
+            Nombre de Usuario
+          </span>
+
+          <strong id="personnelFullName">
+            Not available
+          </strong>
+
+          <span class="personnel-information-description">
+            Complete name
+          </span>
+
+        </div>
+
+        <div class="personnel-information-item personnel-wide-item">
+
+          <span class="personnel-information-label">
+            Job Title (tied to Job Code)
+          </span>
+
+          <strong id="personnelJobTitle">
+            Not available
+          </strong>
+
+          <span class="personnel-information-description">
+            Current T12 position
+          </span>
+
+        </div>
+
+        <div class="personnel-information-item">
+
+          <span class="personnel-information-label">
+            Legacy Person Number
+          </span>
+
+          <strong
+            class="sensitive-information"
+            id="personnelLegacyNumber"
+          >
+            Not available
+          </strong>
+
+          <span class="personnel-information-description">
+            Badge number
+          </span>
+
+        </div>
+
+        <div class="personnel-information-item">
+
+          <span class="personnel-information-label">
+            Lab
+          </span>
+
+          <strong id="personnelLab">
+            Not available
+          </strong>
+
+          <span class="personnel-information-description">
+            Assigned laboratory
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="personnel-profile-footer">
+
+        <button
+          type="button"
+          class="toggle-sensitive-data-btn"
+          id="toggleSensitiveDataBtn"
+          aria-pressed="false"
+        >
+
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path>
+            <circle cx="12" cy="12" r="2.5"></circle>
+          </svg>
+
+          Show ID Numbers
+
+        </button>
+
+        <p>
+          Internal personnel information. Handle according to company
+          privacy and information-security requirements.
+        </p>
+
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
+
+<!-- Assignment editor modal -->
+<div
+  class="assignment-modal"
+  id="assignmentModal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="assignmentModalTitle"
+  hidden
+>
+
+  <div class="assignment-modal-overlay" id="assignmentModalOverlay"></div>
+
+  <div class="assignment-modal-card">
+
+    <button
+      type="button"
+      class="modal-close-btn"
+      id="closeAssignmentModal"
+      aria-label="Close assignment editor"
+    >
+      ×
+    </button>
+
+    <span class="lab-card-label">SEAT ASSIGNMENT</span>
+
+    <h2 id="assignmentModalTitle">Edit seat</h2>
+
+    <p class="modal-seat-reference" id="modalSeatReference"></p>
+
+    <form id="assignmentForm">
+
+      <div class="modal-form-field">
+
+        <label for="assignmentPerson">
+          Person
+        </label>
+
+        <select id="assignmentPerson">
+          <option value="">Unassigned</option>
+        </select>
+
+      </div>
+
+      <div class="modal-form-field">
+
+        <label for="assignmentStatus">
+          Status
+        </label>
+
+        <select id="assignmentStatus">
+          <option value="tester">Tester</option>
+          <option value="trainer">Trainer</option>
+          <option value="learning">Learning</option>
+          <option value="away">Away</option>
+          <option value="unassigned">Unassigned</option>
+        </select>
+
+      </div>
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="modal-secondary-btn"
+          id="clearAssignmentBtn"
+        >
+          Clear seat
+        </button>
+
+        <button
+          type="submit"
+          class="modal-save-btn"
+        >
+          Save assignment
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+<!-- Footer -->
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-top">
+
+            <div class="footer-brand">
+                <h3>R&D Tools Library</h3>
+                <p>Resources and tools designed to streamline R&D verification workflows.</p>
+            </div>
+
+            <div class="footer-links">
+
+                <a href="https://www.icumed.com/es/" target="_blank" rel="noopener noreferrer">
+                    About Us
+                </a>
+
+                <a href="https://teams.microsoft.com/l/chat/0/0?users=joshua.nunez@icumed.com" target="_blank">
+                    Support
+                </a>
+
+                <a href="https://icu-medical.odoo.com/jobs">
+                    Careers
+                </a>
+
+                <a href="https://www.facebook.com/ICUMedical/" target="_blank" rel="noopener noreferrer">
+                    Socials
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 – 2026 R&D Tools Library. Designed by Joshua Núñez R.</p>
+        </div>
+
+    </div>
+</footer>
+
+<!-- -------------------------------------------------------------------------------------------------------------------------- -->
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
