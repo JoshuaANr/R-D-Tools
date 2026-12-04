@@ -214,57 +214,290 @@
 
     </div>
 
-    <div class="form-container">
+    <!-- ================================================================ -->
+<!-- REPORT FORM CENTER                                               -->
+<!-- ================================================================ -->
 
-        <div class="form-header">
+<div class="report-form-center">
 
-            <div>
+  <div class="report-center-header">
 
-                <span class="form-label">
-                    CONCERN REPORT
-                </span>
+    <span class="form-label">
+      REPORT CENTER
+    </span>
 
-                <h2>
-                    Submit a Shift Concern
-                </h2>
+    <h2>Select a Report Type</h2>
 
-            </div>
+    <p>
+      Choose the appropriate reporting workflow. Forms remain closed
+      until selected to keep this page organized and easier to navigate.
+    </p>
 
-            <span class="form-badge">
-                Internal Use
-            </span>
+  </div>
 
-        </div>
+  <div class="report-option-grid">
 
-        <div class="concerns-notice">
+    <!-- Shift Concern option -->
+    <article
+      class="report-option-card"
+      data-report-card="shift"
+    >
 
-            <strong>Purpose:</strong>
-            Use this form to report issues identified during shift handover,
-            including incomplete activities, missing information,
-            documentation concerns, or conditions that may impact testing,
-            equipment, or workflow continuity.
+      <div class="report-option-icon report-icon-shift">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 3h10v4H7z"></path>
+          <path d="M5 5h14v16H5z"></path>
+          <path d="M8 11h8"></path>
+          <path d="M8 15h8"></path>
+        </svg>
+      </div>
 
-        </div>
+      <span class="report-option-label">
+        SHIFT HANDOVER
+      </span>
 
-        <div class="form-wrapper">
+      <h3>Shift Concern Report</h3>
 
-            <iframe
-                src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=QXzdUPr7m0uov54XpDk8_i2hDo9nDfNJotj7m2W0loRUNzQwTU1ISDBEVE1YUzRLTTlFTlM3TEpYQy4u&embed=true"
-                width="100%"
-                height="1600"
-                frameborder="0"
-                marginwidth="0"
-                marginheight="0"
-                style="border:none;"
-                allowfullscreen
-                webkitallowfullscreen
-                mozallowfullscreen
-                msallowfullscreen>
-            </iframe>
+      <p>
+        Report incomplete activities, missing information, equipment
+        concerns, documentation issues, or other conditions identified
+        during shift handover.
+      </p>
 
-        </div>
+      <ul class="report-feature-list">
+        <li>General laboratory concerns</li>
+        <li>Shift continuity and communication</li>
+        <li>Evidence and attachment support</li>
+      </ul>
+
+      <button
+        type="button"
+        class="open-report-form-btn"
+        data-form-target="shiftConcernFormPanel"
+        aria-expanded="false"
+        aria-controls="shiftConcernFormPanel"
+      >
+        Open Shift Concern Form
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+      </button>
+
+    </article>
+
+    <!-- Tester report option -->
+    <article
+      class="report-option-card"
+      data-report-card="tester"
+    >
+
+      <div class="report-option-icon report-icon-tester">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="8" r="3"></circle>
+          <path d="M3.5 19c.6-4 2.4-6 5.5-6s4.9 2 5.5 6"></path>
+          <path d="M16 7h5"></path>
+          <path d="M16 11h5"></path>
+          <path d="M16 15h3"></path>
+        </svg>
+      </div>
+
+      <span class="report-option-label">
+        TESTER OBSERVATION
+      </span>
+
+      <h3>Tester Observation Report</h3>
+
+      <p>
+        Document objective observations involving laboratory testers
+        for appropriate follow-up, coaching, recognition, or training.
+      </p>
+
+      <ul class="report-feature-list">
+        <li>Tester-specific reporting</li>
+        <li>Structured categories and priority</li>
+        <li>Automatic report-count summary</li>
+      </ul>
+
+      <button
+        type="button"
+        class="open-report-form-btn"
+        data-form-target="testerReportFormPanel"
+        aria-expanded="false"
+        aria-controls="testerReportFormPanel"
+      >
+        Open Tester Report Form
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+      </button>
+
+    </article>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SHIFT CONCERN FORM                                           -->
+  <!-- ============================================================ -->
+
+  <section
+    class="collapsible-form-panel"
+    id="shiftConcernFormPanel"
+    aria-labelledby="shiftConcernPanelTitle"
+    hidden
+  >
+
+    <div class="collapsible-form-header">
+
+      <div>
+
+        <span class="form-label">
+          CONCERN REPORT
+        </span>
+
+        <h2 id="shiftConcernPanelTitle">
+          Submit a Shift Concern
+        </h2>
+
+      </div>
+
+      <div class="form-header-actions">
+
+        <span class="form-badge">
+          Internal Use
+        </span>
+
+        <button
+          type="button"
+          class="close-report-form-btn"
+          data-close-form="shiftConcernFormPanel"
+          aria-label="Close Shift Concern form"
+        >
+          ×
+        </button>
+
+      </div>
 
     </div>
+
+    <div class="concerns-notice">
+
+      <strong>Purpose:</strong>
+
+      Use this form to report issues identified during shift handover,
+      including incomplete activities, missing information,
+      documentation concerns, or conditions that may affect testing,
+      equipment, or workflow continuity.
+
+    </div>
+
+    <div class="form-loading-message">
+      Loading Shift Concern form...
+    </div>
+
+    <div class="form-wrapper">
+
+      <iframe
+        class="deferred-form-frame"
+        title="Shift Concern Report Form"
+        data-form-src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=QXzdUPr7m0uov54XpDk8_i2hDo9nDfNJotj7m2W0loRUNzQwTU1ISDBEVE1YUzRLTTlFTlM3TEpYQy4u&embed=true"
+        width="100%"
+        height="1600"
+        frameborder="0"
+        marginwidth="0"
+        marginheight="0"
+        allowfullscreen
+        webkitallowfullscreen
+        mozallowfullscreen
+        msallowfullscreen
+      ></iframe>
+
+    </div>
+
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- TESTER OBSERVATION FORM                                      -->
+  <!-- ============================================================ -->
+
+  <section
+    class="collapsible-form-panel"
+    id="testerReportFormPanel"
+    aria-labelledby="testerReportPanelTitle"
+    hidden
+  >
+
+    <div class="collapsible-form-header">
+
+      <div>
+
+        <span class="form-label tester-form-label">
+          TESTER OBSERVATION REPORT
+        </span>
+
+        <h2 id="testerReportPanelTitle">
+          Submit a Tester Observation
+        </h2>
+
+      </div>
+
+      <div class="form-header-actions">
+
+        <span class="form-badge tester-form-badge">
+          Internal Use
+        </span>
+
+        <button
+          type="button"
+          class="close-report-form-btn"
+          data-close-form="testerReportFormPanel"
+          aria-label="Close Tester Observation form"
+        >
+          ×
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="tester-report-notice">
+
+      <strong>Objective reporting:</strong>
+
+      Select the tester involved and describe the observation using
+      specific facts, applicable procedures, test records, or supporting
+      evidence. Use the same reporting standard for improvement
+      opportunities and positive recognition.
+
+    </div>
+
+    <div class="form-loading-message">
+      Loading Tester Observation form...
+    </div>
+
+    <div class="form-wrapper">
+
+      <iframe
+        class="deferred-form-frame"
+        title="Tester Observation Report Form"
+        data-form-src="https://forms.cloud.microsoft/r/rSZ5iHhP5Z?embed=true"
+        width="100%"
+        height="1600"
+        frameborder="0"
+        marginwidth="0"
+        marginheight="0"
+        allowfullscreen
+        webkitallowfullscreen
+        mozallowfullscreen
+        msallowfullscreen
+      ></iframe>
+
+    </div>
+
+  </section>
+
+</div>
 
 </section>
 

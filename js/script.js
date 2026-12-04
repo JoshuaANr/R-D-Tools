@@ -3222,3 +3222,234 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
 });
+
+/* ========================================================================== */
+/* COLLAPSIBLE REPORT FORMS                                                   */
+/* ========================================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const openFormButtons = Array.from(
+        document.querySelectorAll(".open-report-form-btn")
+    );
+
+    const closeFormButtons = Array.from(
+        document.querySelectorAll(".close-report-form-btn")
+    );
+
+    const formPanels = Array.from(
+        document.querySelectorAll(".collapsible-form-panel")
+    );
+
+    function closeAllReportForms(exceptionPanelId = "") {
+
+        formPanels.forEach(function (panel) {
+
+            if (panel.id === exceptionPanelId) {
+                return;
+            }
+
+            panel.hidden = true;
+
+        });
+
+        openFormButtons.forEach(function (button) {
+
+            const isException =
+                button.dataset.formTarget === exceptionPanelId;
+
+            button.setAttribute(
+                "aria-expanded",
+                isException ? "true" : "false"
+            );
+
+            const card = button.closest(".report-option-card");
+
+            if (card) {
+                card.classList.toggle(
+                    "is-active",
+                    isException
+                );
+            }
+
+        });
+
+    }
+
+    function loadDeferredForm(panel) {
+
+        const frame = panel.querySelector(
+            ".deferred-form-frame"
+        );
+
+        if (!frame) {
+            return;
+        }
+
+        /*
+         * The src is assigned only the first time the form opens.
+         * Closing and reopening the panel does not reload the form.
+         */
+
+        if (frame.dataset.loaded === "true") {
+            return;
+        }
+
+        const formSource = frame.dataset.formSrc;
+
+        if (
+            !formSource ||
+            formSource.includes(
+                "PASTE_TESTER_FORM_EMBED_URL_HERE"
+            )
+        ) {
+
+            console.error(
+                "The embed URL has not been configured for:",
+                panel.id
+            );
+
+            panel.classList.remove("is-loading");
+
+            const loadingMessage = panel.querySelector(
+                ".form-loading-message"
+            );
+
+            if (loadingMessage) {
+                loadingMessage.textContent =
+                    "The form link has not been configured.";
+                loadingMessage.style.display = "block";
+            }
+
+            return;
+        }
+
+        panel.classList.add("is-loading");
+
+        frame.addEventListener(
+            "load",
+            function () {
+
+                panel.classList.remove("is-loading");
+
+            },
+            { once: true }
+        );
+
+        frame.src = formSource;
+        frame.dataset.loaded = "true";
+
+    }
+
+    function openReportForm(button) {
+
+        const panelId = button.dataset.formTarget;
+        const panel = document.getElementById(panelId);
+
+        if (!panel) {
+            return;
+        }
+
+        const wasAlreadyOpen = !panel.hidden;
+
+        if (wasAlreadyOpen) {
+
+            panel.hidden = true;
+            button.setAttribute("aria-expanded", "false");
+
+            const card = button.closest(
+                ".report-option-card"
+            );
+
+            if (card) {
+                card.classList.remove("is-active");
+            }
+
+            return;
+
+        }
+
+        closeAllReportForms(panelId);
+
+        panel.hidden = false;
+        button.setAttribute("aria-expanded", "true");
+
+        const card = button.closest(".report-option-card");
+
+        if (card) {
+            card.classList.add("is-active");
+        }
+
+        loadDeferredForm(panel);
+
+        window.setTimeout(function () {
+
+            panel.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }, 80);
+
+    }
+
+    function closeReportForm(button) {
+
+        const panelId = button.dataset.closeForm;
+        const panel = document.getElementById(panelId);
+
+        if (!panel) {
+            return;
+        }
+
+        panel.hidden = true;
+
+        const matchingOpenButton = document.querySelector(
+            '[data-form-target="' + panelId + '"]'
+        );
+
+        if (matchingOpenButton) {
+
+            matchingOpenButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            const card = matchingOpenButton.closest(
+                ".report-option-card"
+            );
+
+            if (card) {
+                card.classList.remove("is-active");
+            }
+
+            window.setTimeout(function () {
+
+                card.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }, 80);
+
+        }
+
+    }
+
+    openFormButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+            openReportForm(button);
+        });
+
+    });
+
+    closeFormButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+            closeReportForm(button);
+        });
+
+    });
+
+});
