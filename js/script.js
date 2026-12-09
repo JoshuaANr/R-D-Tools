@@ -3453,3 +3453,1237 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+
+/* =========================================================
+   R&D TECHNICAL LIBRARY
+   Add or edit PDF resources inside the libraryResources array.
+   ========================================================= */
+
+const libraryResources = [
+    {
+        id: 1,
+        title: "Work Instructions for Chamber Conditions",
+        shortTitle: "Chamber Instructions",
+        category: "Chambers",
+        type: "Step-by-Step Procedure",
+        description:
+            "Step-by-step instructions for preparing the equipment, configuring the test setup and executing a chamber set up.",
+        revision: "Rev. 1",
+        format: "PDF",
+        tags: ["chamber", "setup", "density", "verification"],
+        openUrl: "https://icumed-my.sharepoint.com/:b:/p/joshua_nunez/IQC7GE8bLCN3SbAQRgCZYcqGAYQPTGkSljGeqLcOTsHWpdQ?e=eH6uQQ",
+        downloadUrl: "https://icumed-my.sharepoint.com/:b:/p/joshua_nunez/IQC7GE8bLCN3SbAQRgCZYcqGAYQPTGkSljGeqLcOTsHWpdQ?e=eH6uQQ",
+        color: "#005BAA",
+        darkColor: "#003F77"
+    },
+
+    {
+    id: 2,
+    title: "Medfusion Occlusion with DPM Guide",
+    shortTitle: "MF Occlusion",
+    category: "Occlusion",
+    type: "Technical Guide",
+    description:
+        "Step-by-step guide for performing Medfusion occlusion testing using a DPM, including setup, configuration and result verification.",
+    revision: "Rev. 1",
+    format: "PDF",
+    tags: ["medfusion", "occlusion", "DPM", "pressure", "verification"],
+    openUrl: "https://icumed-my.sharepoint.com/:b:/r/personal/joshua_nunez_icumed_com/Documents/ICU%20Tools/Knowledge%20Center/Medfusion%20Occlusion%20with%20DPM%20Guide.pdf?d=w632649661ae644e08602c9d846d9958b&csf=1&web=1&e=semWwX",
+    downloadUrl: "https://icumed-my.sharepoint.com/:b:/r/personal/joshua_nunez_icumed_com/Documents/ICU%20Tools/Knowledge%20Center/Medfusion%20Occlusion%20with%20DPM%20Guide.pdf?d=w632649661ae644e08602c9d846d9958b&csf=1&web=1&e=semWwX",
+    color: "#3178A8",
+    darkColor: "#205171"
+    },
+
+    {
+        id: 3,
+        title: "Vacuum Sphere Guide",
+        shortTitle: "Vacuum Sphere",
+        category: "Spheres",
+        type: "Reference Guide",
+        description:
+            "Reference guide covering vacuum sphere selection, identification and usage during verification activities.",
+        revision: "Rev. 1",
+        format: "PDF",
+        tags: ["vacuum", "sphere", "reference", "verification"],
+        openUrl: "https://icumed-my.sharepoint.com/:b:/p/joshua_nunez/IQBeFd6WkaJvTJ8cxNnuQp5eAY9EzlI7M-iCgkDUqg3InRs?e=9WlJDh",
+        downloadUrl: "https://icumed-my.sharepoint.com/:b:/p/joshua_nunez/IQBeFd6WkaJvTJ8cxNnuQp5eAY9EzlI7M-iCgkDUqg3InRs?e=9WlJDh",
+        color: "#416F57",
+        darkColor: "#294A39"
+    },
+
+    {
+        id: 4,
+        title: "Pressure Sphere Guide",
+        shortTitle: "Pressure Sphere",
+        category: "Spheres",
+        type: "Reference Guide",
+        description:
+            "Reference document for selecting and applying pressure spheres during testing and verification procedures.",
+        revision: "Rev. 1",
+        format: "PDF",
+        tags: ["pressure", "sphere", "reference", "testing"],
+        openUrl: "https://icumed-my.sharepoint.com/:b:/p/joshua_nunez/IQBtAJKEh2fLSKHHymHe3pW3AfTL9k8Kt1-9tU0godRBSGU?e=gZPh5w",
+        downloadUrl: "https://icumed-my.sharepoint.com/:b:/p/joshua_nunez/IQBtAJKEh2fLSKHHymHe3pW3AfTL9k8Kt1-9tU0godRBSGU?e=gZPh5w",
+        color: "#527D68",
+        darkColor: "#345142"
+    },
+
+    {
+        id: 5,
+        title: "Wireless Configuration 360",
+        shortTitle: "Wi-Fi 360",
+        category: "Pumps",
+        type: "Configuration Guide",
+        description:
+            "Instructions for configuring wireless communication settings on PLUM 360 devices.",
+        revision: "Rev. 1",
+        format: "PDF",
+        tags: ["wireless", "configuration", "PLUM 360", "network"],
+        openUrl: "https://icumed-my.sharepoint.com/:b:/p/joshua_nunez/IQBLuyGhtuxLTK3R2PXX3ImLAT8whVm1fghGHD1HrgvIo1I?e=lolnGW",
+        downloadUrl: "https://icumed-my.sharepoint.com/:b:/p/joshua_nunez/IQBLuyGhtuxLTK3R2PXX3ImLAT8whVm1fghGHD1HrgvIo1I?e=lolnGW",
+        color: "#A36B42",
+        darkColor: "#704626"
+    },
+
+    {
+        id: 6,
+        title: "Wireless Configuration Duo",
+        shortTitle: "Wi-Fi Duo",
+        category: "Pumps",
+        type: "Configuration Guide",
+        description:
+            "Quick guide for configuring wireless connectivity and communication settings on PLUM Duo devices.",
+        revision: "Rev. 1",
+        format: "PDF",
+        tags: ["wireless", "configuration", "plum duo", "network"],
+        openUrl: "https://icumed-my.sharepoint.com/:b:/p/joshua_nunez/IQAxJq0cwN3bRoNhCRNLCDbUAZixxJTHIK8IiSpcFV2jabg?e=symcLT",
+        downloadUrl: "https://icumed-my.sharepoint.com/:b:/p/joshua_nunez/IQAxJq0cwN3bRoNhCRNLCDbUAZixxJTHIK8IiSpcFV2jabg?e=symcLT",
+        color: "#B47A4C",
+        darkColor: "#7D4F2C"
+    },
+
+    {
+        id: 7,
+        title: "PLUM 360 Test Preparation Cassette Performance",
+        shortTitle: "Cassette Performance Test",
+        category: "Pumps",
+        type: "Training Material",
+        description:
+            "Preparation guide for PLUM 360 verification activities, required equipment and initial test configuration for cassette performance.",
+        revision: "Rev. 3",
+        format: "PDF",
+        tags: ["PLUM 360", "pump", "setup", "verification", "cassette"],
+        openUrl: "https://icumed-my.sharepoint.com/:b:/r/personal/joshua_nunez_icumed_com/Documents/ICU%20Tools/Knowledge%20Center/Cassette%20Performance%20Test.pdf?d=w4e23b8ce817e4d8b88c40d6b94553df2&csf=1&web=1&e=ZWY1nN",
+        downloadUrl: "https://icumed-my.sharepoint.com/:b:/r/personal/joshua_nunez_icumed_com/Documents/ICU%20Tools/Knowledge%20Center/Cassette%20Performance%20Test.pdf?d=w4e23b8ce817e4d8b88c40d6b94553df2&csf=1&web=1&e=ZWY1nN",
+        color: "#684B7F",
+        darkColor: "#49345A"
+    },
+
+    {
+    id: 8,
+    title: "WI - Full PVT for CADD (Spanish Version)",
+    shortTitle: "CADD PVT",
+    category: "Pumps",
+    type: "Work Instruction",
+    description:
+        "Spanish work instruction covering the complete Production Verification Test (PVT) procedure for CADD devices, including setup, execution and documentation requirements.",
+    revision: "Rev. 1",
+    format: "PDF",
+    tags: ["CADD", "PVT", "work instruction", "verification", "spanish"],
+    openUrl: "https://icumed-my.sharepoint.com/:b:/p/joshua_nunez/IQD8Is_QWo_TQYM9DnH8NN9iAeFaCd2v_q_rgp0ljZsbwTE?e=VUOOYy",
+    downloadUrl: "https://icumed-my.sharepoint.com/:b:/p/joshua_nunez/IQD8Is_QWo_TQYM9DnH8NN9iAeFaCd2v_q_rgp0ljZsbwTE?e=VUOOYy",
+    color: "#795A91",
+    darkColor: "#513B63"
+    },
+
+    {
+        id: 9,
+        title: "Medfusion Occlusion without DPM Guide",
+        shortTitle: "MF Occl. No DPM",
+        category: "Occlusion",
+        type: "Technical Guide",
+        description:
+            "Guide for performing Medfusion occlusion testing without a DPM, including setup requirements, test execution and result evaluation.",
+        revision: "Rev. 1",
+        format: "PDF",
+        tags: ["Medfusion", "occlusion", "without DPM", "verification", "guide"],
+        openUrl: "https://icumed-my.sharepoint.com/:b:/p/joshua_nunez/IQCcnTYrji-KQYqjHSFKJbXDARWjP42Zz0LSprfI_eCTDHk?e=GxbbkQ",
+        downloadUrl: "https://icumed-my.sharepoint.com/:b:/p/joshua_nunez/IQCcnTYrji-KQYqjHSFKJbXDARWjP42Zz0LSprfI_eCTDHk?e=GxbbkQ",
+        color: "#446B8C",
+        darkColor: "#2B485F"
+    },
+
+
+    {
+        id: 10,
+        title: "Good Documentation Practices",
+        shortTitle: "Pending",
+        category: "Documentation",
+        type: "Documentation Guide",
+        description:
+            "Reference for maintaining complete, traceable and accurate verification records using good documentation practices.",
+        revision: "Rev. 2",
+        format: "PDF",
+        tags: ["GDP", "documentation", "records", "compliance"],
+        openUrl: "pdfs/good-documentation-practices.pdf",
+        downloadUrl: "pdfs/good-documentation-practices.pdf",
+        color: "#8B5C4C",
+        darkColor: "#5E3C31"
+    },
+
+    {
+        id: 11,
+        title: "Verification Evidence Requirements",
+        shortTitle: "Pending",
+        category: "Documentation",
+        type: "Documentation Guide",
+        description:
+            "Guidance for collecting, organizing and reviewing objective evidence during system verification testing.",
+        revision: "Rev. 1",
+        format: "PDF",
+        tags: ["evidence", "documentation", "photos", "verification"],
+        openUrl: "pdfs/verification-evidence-requirements.pdf",
+        downloadUrl: "pdfs/verification-evidence-requirements.pdf",
+        color: "#9E6957",
+        darkColor: "#6A4337"
+    },
+
+    {
+        id: 12,
+        title: "System Verification Laboratory Orientation",
+        shortTitle: "Pending",
+        category: "General",
+        type: "Training Material",
+        description:
+            "General introduction to laboratory resources, verification workflows, equipment handling and available technical support.",
+        revision: "Rev. 1",
+        format: "PDF",
+        tags: ["training", "laboratory", "orientation", "workflow"],
+        openUrl: "pdfs/laboratory-orientation.pdf",
+        downloadUrl: "pdfs/laboratory-orientation.pdf",
+        color: "#3F6985",
+        darkColor: "#29475D"
+    }
+];
+
+
+/* =========================================================
+   LIBRARY ELEMENTS
+   ========================================================= */
+
+const librarySearch = document.getElementById("librarySearch");
+const libraryCategory = document.getElementById("libraryCategory");
+const libraryShelves = document.getElementById("libraryShelves");
+const libraryResultCount = document.getElementById("libraryResultCount");
+const libraryCurrentFilter = document.getElementById("libraryCurrentFilter");
+const libraryEmptyState = document.getElementById("libraryEmptyState");
+const clearLibrarySearch = document.getElementById("clearLibrarySearch");
+const resetLibraryFilters = document.getElementById("resetLibraryFilters");
+
+const resourceModal = document.getElementById("resourceModal");
+const closeResourceModal = document.getElementById("closeResourceModal");
+
+const modalBookPreview = document.getElementById("modalBookPreview");
+const modalBookCategory = document.getElementById("modalBookCategory");
+const modalBookShortTitle = document.getElementById("modalBookShortTitle");
+
+const modalResourceType = document.getElementById("modalResourceType");
+const modalResourceTitle = document.getElementById("modalResourceTitle");
+const modalResourceDescription = document.getElementById("modalResourceDescription");
+const modalResourceCategory = document.getElementById("modalResourceCategory");
+const modalResourceFormat = document.getElementById("modalResourceFormat");
+const modalResourceRevision = document.getElementById("modalResourceRevision");
+const modalResourceTags = document.getElementById("modalResourceTags");
+
+const openResourceButton = document.getElementById("openResourceButton");
+const downloadResourceButton = document.getElementById("downloadResourceButton");
+
+
+/* =========================================================
+   NORMALIZE TEXT
+   Allows search without considering accents or uppercase.
+   ========================================================= */
+
+function normalizeLibraryText(text) {
+    return text
+        .toString()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+}
+
+
+/* =========================================================
+   CREATE BOOK
+   ========================================================= */
+
+function createLibraryBook(resource, index) {
+
+    const book = document.createElement("button");
+
+    book.type = "button";
+    book.className = "library-book";
+
+    const heightVariation = 135 + ((resource.id * 13) % 38);
+    const widthVariation = 48 + ((resource.id * 7) % 19);
+
+    book.style.setProperty("--book-color", resource.color);
+    book.style.setProperty("--book-dark", resource.darkColor);
+    book.style.setProperty("--book-height", `${heightVariation}px`);
+    book.style.setProperty("--book-width", `${widthVariation}px`);
+    book.style.animationDelay = `${index * 55}ms`;
+
+    book.setAttribute(
+        "aria-label",
+        `Open details for ${resource.title}`
+    );
+
+    book.innerHTML = `
+        <span class="book-spine-text">
+            ${resource.shortTitle}
+        </span>
+
+        <span class="book-category-mark"></span>
+
+        <span class="book-tooltip">
+            <strong>${resource.title}</strong>
+            <span>${resource.category} · ${resource.type}</span>
+        </span>
+    `;
+
+    book.addEventListener("click", () => {
+        openLibraryResource(resource);
+    });
+
+    return book;
+}
+
+
+/* =========================================================
+   CREATE DECORATIVE STACK
+   ========================================================= */
+
+function createDecorativeBookStack() {
+
+    const stack = document.createElement("div");
+
+    stack.className = "book-stack";
+    stack.setAttribute("aria-hidden", "true");
+
+    stack.innerHTML = `
+        <span></span>
+        <span></span>
+        <span></span>
+    `;
+
+    return stack;
+}
+
+
+/* =========================================================
+   RENDER SHELVES
+   Change resourcesPerShelf if you want more or fewer books
+   on each shelf.
+   ========================================================= */
+
+function renderLibrary(resources) {
+
+    if (!libraryShelves) {
+        return;
+    }
+
+    libraryShelves.innerHTML = "";
+
+    const resourcesPerShelf = 8;
+
+    if (resources.length === 0) {
+
+        libraryShelves.hidden = true;
+        libraryEmptyState.hidden = false;
+
+        updateLibraryResultInformation(0);
+
+        return;
+    }
+
+    libraryShelves.hidden = false;
+    libraryEmptyState.hidden = true;
+
+    for (
+        let startIndex = 0;
+        startIndex < resources.length;
+        startIndex += resourcesPerShelf
+    ) {
+
+        const shelf = document.createElement("div");
+        shelf.className = "library-shelf";
+
+        const shelfResources = resources.slice(
+            startIndex,
+            startIndex + resourcesPerShelf
+        );
+
+        shelfResources.forEach((resource, index) => {
+
+            const book = createLibraryBook(
+                resource,
+                startIndex + index
+            );
+
+            shelf.appendChild(book);
+
+        });
+
+        /*
+         Add a decorative horizontal stack when the shelf
+         has enough space.
+        */
+
+        if (shelfResources.length < resourcesPerShelf) {
+            shelf.appendChild(createDecorativeBookStack());
+        }
+
+        libraryShelves.appendChild(shelf);
+
+    }
+
+    updateLibraryResultInformation(resources.length);
+}
+
+
+/* =========================================================
+   UPDATE RESULT TEXT
+   ========================================================= */
+
+function updateLibraryResultInformation(resultTotal) {
+
+    const selectedCategory = libraryCategory.value;
+    const searchTerm = librarySearch.value.trim();
+
+    libraryResultCount.textContent =
+        `${resultTotal} ${resultTotal === 1 ? "resource" : "resources"} available`;
+
+    if (selectedCategory === "all" && searchTerm === "") {
+
+        libraryCurrentFilter.textContent =
+            "Showing the complete technical collection.";
+
+        return;
+    }
+
+    const filterDescriptions = [];
+
+    if (selectedCategory !== "all") {
+        filterDescriptions.push(`Category: ${selectedCategory}`);
+    }
+
+    if (searchTerm !== "") {
+        filterDescriptions.push(`Search: “${searchTerm}”`);
+    }
+
+    libraryCurrentFilter.textContent =
+        filterDescriptions.join(" · ");
+}
+
+
+/* =========================================================
+   FILTER RESOURCES
+   ========================================================= */
+
+function filterLibraryResources() {
+
+    const searchTerm = normalizeLibraryText(
+        librarySearch.value
+    );
+
+    const selectedCategory = libraryCategory.value;
+
+    const filteredResources = libraryResources.filter(resource => {
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            resource.category === selectedCategory;
+
+        const searchableContent = normalizeLibraryText([
+            resource.title,
+            resource.shortTitle,
+            resource.category,
+            resource.type,
+            resource.description,
+            ...resource.tags
+        ].join(" "));
+
+        const matchesSearch =
+            searchTerm === "" ||
+            searchableContent.includes(searchTerm);
+
+        return matchesCategory && matchesSearch;
+
+    });
+
+    clearLibrarySearch.classList.toggle(
+        "visible",
+        librarySearch.value.length > 0
+    );
+
+    renderLibrary(filteredResources);
+}
+
+
+/* =========================================================
+   OPEN RESOURCE MODAL
+   ========================================================= */
+
+function openLibraryResource(resource) {
+
+    modalBookPreview.style.setProperty(
+        "--modal-book-color",
+        resource.color
+    );
+
+    modalBookPreview.style.setProperty(
+        "--modal-book-dark",
+        resource.darkColor
+    );
+
+    modalBookCategory.textContent = resource.category.toUpperCase();
+    modalBookShortTitle.textContent = resource.shortTitle;
+
+    modalResourceType.textContent = resource.type.toUpperCase();
+    modalResourceTitle.textContent = resource.title;
+    modalResourceDescription.textContent = resource.description;
+    modalResourceCategory.textContent = resource.category;
+    modalResourceFormat.textContent = resource.format;
+    modalResourceRevision.textContent = resource.revision;
+
+    modalResourceTags.innerHTML = "";
+
+    resource.tags.forEach(tag => {
+
+        const tagElement = document.createElement("span");
+        tagElement.textContent = tag;
+
+        modalResourceTags.appendChild(tagElement);
+
+    });
+
+    openResourceButton.href = resource.openUrl;
+    downloadResourceButton.href = resource.downloadUrl;
+
+    /*
+     SharePoint or OneDrive links may not honor the HTML
+     download attribute. In that case the file permissions
+     determine whether it opens or downloads.
+    */
+
+    if (
+        resource.downloadUrl.includes("sharepoint.com") ||
+        resource.downloadUrl.includes("onedrive")
+    ) {
+        downloadResourceButton.removeAttribute("download");
+        downloadResourceButton.setAttribute(
+            "target",
+            "_blank"
+        );
+        downloadResourceButton.setAttribute(
+            "rel",
+            "noopener noreferrer"
+        );
+    } else {
+        downloadResourceButton.setAttribute(
+            "download",
+            ""
+        );
+        downloadResourceButton.removeAttribute("target");
+    }
+
+    resourceModal.classList.add("open");
+    resourceModal.setAttribute("aria-hidden", "false");
+
+    document.body.classList.add("modal-open");
+
+    closeResourceModal.focus();
+}
+
+
+/* =========================================================
+   CLOSE RESOURCE MODAL
+   ========================================================= */
+
+function closeLibraryResource() {
+
+    resourceModal.classList.remove("open");
+    resourceModal.setAttribute("aria-hidden", "true");
+
+    document.body.classList.remove("modal-open");
+}
+
+
+/* =========================================================
+   EVENT LISTENERS
+   ========================================================= */
+
+if (librarySearch) {
+
+    librarySearch.addEventListener(
+        "input",
+        filterLibraryResources
+    );
+
+}
+
+if (libraryCategory) {
+
+    libraryCategory.addEventListener(
+        "change",
+        filterLibraryResources
+    );
+
+}
+
+if (clearLibrarySearch) {
+
+    clearLibrarySearch.addEventListener("click", () => {
+
+        librarySearch.value = "";
+        librarySearch.focus();
+
+        filterLibraryResources();
+
+    });
+
+}
+
+if (resetLibraryFilters) {
+
+    resetLibraryFilters.addEventListener("click", () => {
+
+        librarySearch.value = "";
+        libraryCategory.value = "all";
+
+        filterLibraryResources();
+
+    });
+
+}
+
+if (closeResourceModal) {
+
+    closeResourceModal.addEventListener(
+        "click",
+        closeLibraryResource
+    );
+
+}
+
+document.querySelectorAll("[data-close-modal]").forEach(element => {
+
+    element.addEventListener(
+        "click",
+        closeLibraryResource
+    );
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (
+        event.key === "Escape" &&
+        resourceModal.classList.contains("open")
+    ) {
+        closeLibraryResource();
+    }
+
+});
+
+
+/* =========================================================
+   INITIAL RENDER
+   ========================================================= */
+
+renderLibrary(libraryResources);
+
+
+/* =====================================================
+   TEST SCHEDULE CALCULATOR
+===================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const startModeButtons = document.querySelectorAll(
+        ".schedule-mode-button"
+    );
+
+    const startNowButton = document.getElementById(
+        "scheduleStartNowButton"
+    );
+
+    const customStartButton = document.getElementById(
+        "scheduleCustomStartButton"
+    );
+
+    const todayField = document.getElementById(
+        "scheduleTodayField"
+    );
+
+    const customField = document.getElementById(
+        "scheduleCustomField"
+    );
+
+    const todayTimeInput = document.getElementById(
+        "scheduleTodayTime"
+    );
+
+    const customDateTimeInput = document.getElementById(
+        "scheduleCustomDateTime"
+    );
+
+    const testNameInput = document.getElementById(
+        "scheduleTestName"
+    );
+
+    const totalTimeInput = document.getElementById(
+        "scheduleTotalTime"
+    );
+
+    const initialTimeInput = document.getElementById(
+        "scheduleInitialTime"
+    );
+
+    const finalTimeInput = document.getElementById(
+        "scheduleFinalTime"
+    );
+
+    const calculateButton = document.getElementById(
+        "scheduleCalculateButton"
+    );
+
+    const clearButton = document.getElementById(
+        "scheduleClearButton"
+    );
+
+    const errorElement = document.getElementById(
+        "scheduleError"
+    );
+
+    const scheduleStatus = document.getElementById(
+        "scheduleStatus"
+    );
+
+    const scheduleEmpty = document.getElementById(
+        "scheduleEmpty"
+    );
+
+    const scheduleResults = document.getElementById(
+        "scheduleResults"
+    );
+
+    const scheduleResultBadge = document.getElementById(
+        "scheduleResultBadge"
+    );
+
+    if (
+        !calculateButton ||
+        !totalTimeInput ||
+        !initialTimeInput ||
+        !finalTimeInput
+    ) {
+        return;
+    }
+
+    let selectedStartMode = "now";
+
+    setCurrentTime();
+    setDefaultCustomDateTime();
+
+    startModeButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            startModeButtons.forEach(function (modeButton) {
+                modeButton.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            selectedStartMode = button.dataset.scheduleMode;
+
+            if (selectedStartMode === "now") {
+
+                todayField.classList.remove("hidden");
+                customField.classList.add("hidden");
+
+                setCurrentTime();
+
+            } else {
+
+                todayField.classList.add("hidden");
+                customField.classList.remove("hidden");
+
+                if (!customDateTimeInput.value) {
+                    setDefaultCustomDateTime();
+                }
+
+            }
+
+            clearScheduleMessage();
+
+        });
+
+    });
+
+    calculateButton.addEventListener("click", calculateSchedule);
+
+    clearButton.addEventListener("click", clearSchedule);
+
+    [
+        totalTimeInput,
+        initialTimeInput,
+        finalTimeInput
+    ].forEach(function (input) {
+
+        input.addEventListener("blur", function () {
+
+            const seconds = parseDurationToSeconds(input.value);
+
+            if (seconds !== null) {
+                input.value = formatDuration(seconds);
+            }
+
+        });
+
+        input.addEventListener("input", clearScheduleMessage);
+
+    });
+
+    function calculateSchedule() {
+
+        clearScheduleMessage();
+
+        const totalSeconds = parseDurationToSeconds(
+            totalTimeInput.value
+        );
+
+        const initialSeconds = parseDurationToSeconds(
+            initialTimeInput.value
+        );
+
+        const finalSeconds = parseDurationToSeconds(
+            finalTimeInput.value
+        );
+
+        if (totalSeconds === null || totalSeconds <= 0) {
+
+            showScheduleError(
+                "Enter a valid total test time using HH:MM:SS."
+            );
+
+            totalTimeInput.focus();
+            return;
+
+        }
+
+        if (initialSeconds === null || initialSeconds < 0) {
+
+            showScheduleError(
+                "Enter a valid initial time using HH:MM:SS."
+            );
+
+            initialTimeInput.focus();
+            return;
+
+        }
+
+        if (finalSeconds === null || finalSeconds < 0) {
+
+            showScheduleError(
+                "Enter a valid final time using HH:MM:SS."
+            );
+
+            finalTimeInput.focus();
+            return;
+
+        }
+
+        const measurementSeconds =
+            initialSeconds + finalSeconds;
+
+        if (measurementSeconds > totalSeconds) {
+
+            showScheduleError(
+                "T. Initial plus T. Final cannot be greater than the total test time."
+            );
+
+            return;
+
+        }
+
+        const startDate = getSelectedStartDate();
+
+        if (!startDate || Number.isNaN(startDate.getTime())) {
+
+            showScheduleError(
+                "Select a valid test start date and time."
+            );
+
+            return;
+
+        }
+
+        const recirculationSeconds =
+            totalSeconds - initialSeconds - finalSeconds;
+
+        const recirculationStartDate = new Date(
+            startDate.getTime() + initialSeconds * 1000
+        );
+
+        const finalStartDate = new Date(
+            startDate.getTime() +
+            (totalSeconds - finalSeconds) * 1000
+        );
+
+        const completeDate = new Date(
+            startDate.getTime() + totalSeconds * 1000
+        );
+
+        displayScheduleResults({
+            startDate: startDate,
+            recirculationStartDate: recirculationStartDate,
+            finalStartDate: finalStartDate,
+            completeDate: completeDate,
+            totalSeconds: totalSeconds,
+            initialSeconds: initialSeconds,
+            recirculationSeconds: recirculationSeconds,
+            finalSeconds: finalSeconds
+        });
+
+    }
+
+    function getSelectedStartDate() {
+
+        if (selectedStartMode === "custom") {
+
+            if (!customDateTimeInput.value) {
+                return null;
+            }
+
+            return new Date(customDateTimeInput.value);
+
+        }
+
+        if (!todayTimeInput.value) {
+            return null;
+        }
+
+        const timeParts = todayTimeInput.value.split(":");
+
+        const startDate = new Date();
+
+        startDate.setHours(
+            Number(timeParts[0]),
+            Number(timeParts[1]),
+            Number(timeParts[2] || 0),
+            0
+        );
+
+        return startDate;
+
+    }
+
+    function displayScheduleResults(data) {
+
+        const {
+            startDate,
+            recirculationStartDate,
+            finalStartDate,
+            completeDate,
+            totalSeconds,
+            initialSeconds,
+            recirculationSeconds,
+            finalSeconds
+        } = data;
+
+        scheduleEmpty.classList.add("hidden");
+        scheduleResults.classList.remove("hidden");
+
+        scheduleStatus.textContent = "Schedule calculated";
+        scheduleStatus.className = "schedule-status ready";
+
+        scheduleResultBadge.textContent = "Calculated";
+        scheduleResultBadge.classList.add("calculated");
+
+        document.getElementById(
+            "scheduleInitialResult"
+        ).textContent = formatDuration(initialSeconds);
+
+        document.getElementById(
+            "scheduleRecirculationResult"
+        ).textContent = formatDuration(recirculationSeconds);
+
+        document.getElementById(
+            "scheduleFinalResult"
+        ).textContent = formatDuration(finalSeconds);
+
+        document.getElementById(
+            "scheduleTotalResult"
+        ).textContent = formatDuration(totalSeconds);
+
+        document.getElementById(
+            "scheduleInitialStartDate"
+        ).textContent = formatDateTime(startDate);
+
+        document.getElementById(
+            "scheduleRecirculationStartDate"
+        ).textContent = formatDateTime(recirculationStartDate);
+
+        document.getElementById(
+            "scheduleFinalStartDate"
+        ).textContent = formatDateTime(finalStartDate);
+
+        document.getElementById(
+            "scheduleCompleteDate"
+        ).textContent = formatDateTime(completeDate);
+
+        document.getElementById(
+            "scheduleFinalStartHighlight"
+        ).textContent = formatDateTime(finalStartDate);
+
+        document.getElementById(
+            "scheduleFinalStartRelative"
+        ).textContent =
+            "Begins " +
+            formatDuration(totalSeconds - finalSeconds) +
+            " after the initial test start.";
+
+        document.getElementById(
+            "scheduleRecirculationDurationText"
+        ).textContent =
+            "Recirculate for " +
+            formatDuration(recirculationSeconds);
+
+        document.getElementById(
+            "scheduleFinalDurationText"
+        ).textContent =
+            "Run final measurements for " +
+            formatDuration(finalSeconds);
+
+        const testName =
+            testNameInput.value.trim() || "This test";
+
+        document.getElementById(
+            "scheduleReminder"
+        ).textContent =
+            testName +
+            " must begin final measurements on " +
+            formatDateTime(finalStartDate) +
+            " and will complete on " +
+            formatDateTime(completeDate) +
+            ".";
+
+        updateProgressBar(
+            totalSeconds,
+            initialSeconds,
+            recirculationSeconds,
+            finalSeconds
+        );
+
+    }
+
+    function updateProgressBar(
+        totalSeconds,
+        initialSeconds,
+        recirculationSeconds,
+        finalSeconds
+    ) {
+
+        const initialPercentage =
+            (initialSeconds / totalSeconds) * 100;
+
+        const recirculationPercentage =
+            (recirculationSeconds / totalSeconds) * 100;
+
+        const finalPercentage =
+            (finalSeconds / totalSeconds) * 100;
+
+        document.getElementById(
+            "scheduleProgressInitial"
+        ).style.width = initialPercentage + "%";
+
+        document.getElementById(
+            "scheduleProgressRecirculation"
+        ).style.width = recirculationPercentage + "%";
+
+        document.getElementById(
+            "scheduleProgressFinal"
+        ).style.width = finalPercentage + "%";
+
+    }
+
+    function parseDurationToSeconds(value) {
+
+        if (typeof value !== "string") {
+            return null;
+        }
+
+        const cleanedValue = value.trim();
+
+        const match = cleanedValue.match(
+            /^(\d+):([0-5]\d):([0-5]\d)$/
+        );
+
+        if (!match) {
+            return null;
+        }
+
+        const hours = Number(match[1]);
+        const minutes = Number(match[2]);
+        const seconds = Number(match[3]);
+
+        return (
+            hours * 3600 +
+            minutes * 60 +
+            seconds
+        );
+
+    }
+
+    function formatDuration(totalSeconds) {
+
+        const safeSeconds = Math.max(
+            0,
+            Math.floor(totalSeconds)
+        );
+
+        const hours = Math.floor(safeSeconds / 3600);
+
+        const minutes = Math.floor(
+            (safeSeconds % 3600) / 60
+        );
+
+        const seconds = safeSeconds % 60;
+
+        return (
+            String(hours).padStart(2, "0") +
+            ":" +
+            String(minutes).padStart(2, "0") +
+            ":" +
+            String(seconds).padStart(2, "0")
+        );
+
+    }
+
+    function formatDateTime(date) {
+
+        const dateFormatter = new Intl.DateTimeFormat(
+            "en-US",
+            {
+                weekday: "short",
+                month: "short",
+                day: "2-digit",
+                year: "numeric"
+            }
+        );
+
+        const timeFormatter = new Intl.DateTimeFormat(
+            "en-US",
+            {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            }
+        );
+
+        return (
+            dateFormatter.format(date) +
+            " · " +
+            timeFormatter.format(date)
+        );
+
+    }
+
+    function setCurrentTime() {
+
+        const now = new Date();
+
+        todayTimeInput.value =
+            String(now.getHours()).padStart(2, "0") +
+            ":" +
+            String(now.getMinutes()).padStart(2, "0") +
+            ":" +
+            String(now.getSeconds()).padStart(2, "0");
+
+    }
+
+    function setDefaultCustomDateTime() {
+
+        const now = new Date();
+
+        now.setMinutes(
+            now.getMinutes() - now.getTimezoneOffset()
+        );
+
+        customDateTimeInput.value =
+            now.toISOString().slice(0, 19);
+
+    }
+
+    function showScheduleError(message) {
+
+        errorElement.textContent = message;
+
+        scheduleStatus.textContent = "Check values";
+        scheduleStatus.className = "schedule-status error";
+
+    }
+
+    function clearScheduleMessage() {
+
+        errorElement.textContent = "";
+
+        if (scheduleResults.classList.contains("hidden")) {
+
+            scheduleStatus.textContent = "Waiting for values";
+            scheduleStatus.className = "schedule-status neutral";
+
+        }
+
+    }
+
+    function clearSchedule() {
+
+        testNameInput.value = "";
+
+        totalTimeInput.value = "96:00:00";
+        initialTimeInput.value = "03:05:00";
+        finalTimeInput.value = "03:05:00";
+
+        selectedStartMode = "now";
+
+        startModeButtons.forEach(function (button) {
+            button.classList.remove("active");
+        });
+
+        startNowButton.classList.add("active");
+
+        todayField.classList.remove("hidden");
+        customField.classList.add("hidden");
+
+        setCurrentTime();
+        setDefaultCustomDateTime();
+
+        errorElement.textContent = "";
+
+        scheduleResults.classList.add("hidden");
+        scheduleEmpty.classList.remove("hidden");
+
+        scheduleStatus.textContent = "Waiting for values";
+        scheduleStatus.className = "schedule-status neutral";
+
+        scheduleResultBadge.textContent = "Not calculated";
+        scheduleResultBadge.classList.remove("calculated");
+
+    }
+
+});

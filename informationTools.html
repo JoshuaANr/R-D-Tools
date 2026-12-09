@@ -49,9 +49,9 @@
                 <span>Review chamber data.</span>
               </a>
 
-              <a href="#" class="mega-link">
-                Sphere References
-                <span>Access sphere specs.</span>
+              <a href="informationTools.html#test-schedule" class="mega-link">
+                Test Schedule Calculator
+                <span>Calculate recirculation and final measurement times.</span>
               </a>
             </div>
 
@@ -130,6 +130,8 @@
       </div>
 
       <a href="concerns.html">Shift Concerns</a>
+
+      <a href="knowledgeCenter.html">Knowledge Center</a>
 
     </nav>
 
@@ -413,6 +415,461 @@
                 </div>
 
             </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     TEST SCHEDULE CALCULATOR
+===================================================== -->
+
+<section class="test-schedule" id="test-schedule">
+
+    <div class="schedule-heading">
+
+        <span class="schedule-label">
+            TEST TIME PLANNING TOOL
+        </span>
+
+        <div class="schedule-heading-row">
+
+            <div>
+                <h2>Test Schedule Calculator</h2>
+
+                <p>
+                    Calculate the recirculation duration, final measurement start,
+                    and complete test finish based on the total test period.
+                </p>
+            </div>
+
+            <div class="schedule-start-switch" role="group" aria-label="Start time option">
+
+                <button
+                    type="button"
+                    class="schedule-mode-button active"
+                    id="scheduleStartNowButton"
+                    data-schedule-mode="now"
+                >
+                    <span class="schedule-mode-icon">N</span>
+
+                    <span>
+                        <strong>Start Today</strong>
+                        <small>Use the current date</small>
+                    </span>
+                </button>
+
+                <button
+                    type="button"
+                    class="schedule-mode-button"
+                    id="scheduleCustomStartButton"
+                    data-schedule-mode="custom"
+                >
+                    <span class="schedule-mode-icon">C</span>
+
+                    <span>
+                        <strong>Custom Date</strong>
+                        <small>Select date and time</small>
+                    </span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="schedule-workspace">
+
+        <!-- INPUT PANEL -->
+
+        <div class="schedule-input-panel">
+
+            <div class="schedule-panel-header">
+
+                <div>
+                    <span class="schedule-panel-number">01</span>
+                    <h3>Test Information</h3>
+                </div>
+
+                <span class="schedule-status neutral" id="scheduleStatus">
+                    Waiting for values
+                </span>
+
+            </div>
+
+            <div class="schedule-field">
+
+                <label for="scheduleTestName">Test name</label>
+
+                <input
+                    type="text"
+                    id="scheduleTestName"
+                    placeholder="Example: CADD High Volume Test"
+                    maxlength="100"
+                >
+
+            </div>
+
+            <div class="schedule-date-section">
+
+                <div class="schedule-date-field" id="scheduleTodayField">
+
+                    <label for="scheduleTodayTime">Start time today</label>
+
+                    <input
+                        type="time"
+                        id="scheduleTodayTime"
+                        step="1"
+                    >
+
+                    <span>
+                        The current local date will be used.
+                    </span>
+
+                </div>
+
+                <div class="schedule-date-field hidden" id="scheduleCustomField">
+
+                    <label for="scheduleCustomDateTime">Custom start date and time</label>
+
+                    <input
+                        type="datetime-local"
+                        id="scheduleCustomDateTime"
+                        step="1"
+                    >
+
+                    <span>
+                        Select the exact date and time when the initial measurement begins.
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="schedule-time-grid">
+
+                <div class="schedule-field">
+
+                    <label for="scheduleTotalTime">Total test time</label>
+
+                    <input
+                        type="text"
+                        id="scheduleTotalTime"
+                        inputmode="numeric"
+                        placeholder="96:00:00"
+                        value="96:00:00"
+                        autocomplete="off"
+                    >
+
+                    <span class="schedule-field-help">
+                        HH:MM:SS. Hours may be greater than 24.
+                    </span>
+
+                </div>
+
+                <div class="schedule-field">
+
+                    <label for="scheduleInitialTime">T. Initial</label>
+
+                    <input
+                        type="text"
+                        id="scheduleInitialTime"
+                        inputmode="numeric"
+                        placeholder="03:05:00"
+                        value="03:05:00"
+                        autocomplete="off"
+                    >
+
+                    <span class="schedule-field-help">
+                        Initial measurement duration.
+                    </span>
+
+                </div>
+
+                <div class="schedule-field">
+
+                    <label for="scheduleFinalTime">T. Final</label>
+
+                    <input
+                        type="text"
+                        id="scheduleFinalTime"
+                        inputmode="numeric"
+                        placeholder="03:05:00"
+                        value="03:05:00"
+                        autocomplete="off"
+                    >
+
+                    <span class="schedule-field-help">
+                        Final measurement duration.
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="schedule-error" id="scheduleError"></div>
+
+            <div class="schedule-actions">
+
+                <button
+                    type="button"
+                    class="schedule-secondary-button"
+                    id="scheduleClearButton"
+                >
+                    Clear
+                </button>
+
+                <button
+                    type="button"
+                    class="schedule-primary-button"
+                    id="scheduleCalculateButton"
+                >
+                    Calculate Schedule
+                </button>
+
+            </div>
+
+            <div class="schedule-guidance">
+
+                <strong>Calculation method</strong>
+
+                <p>
+                    Recirculation time = Total test time − T. Initial − T. Final.
+                    The final measurement must begin early enough for the final
+                    duration to be completed within the total test period.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- RESULTS PANEL -->
+
+        <div class="schedule-results-panel">
+
+            <div class="schedule-panel-header">
+
+                <div>
+                    <span class="schedule-panel-number">02</span>
+                    <h3>Calculated Schedule</h3>
+                </div>
+
+                <span class="schedule-result-badge" id="scheduleResultBadge">
+                    Not calculated
+                </span>
+
+            </div>
+
+            <div class="schedule-empty" id="scheduleEmpty">
+
+                <div class="schedule-empty-icon">◷</div>
+
+                <h4>No schedule generated</h4>
+
+                <p>
+                    Enter the test duration and select
+                    <strong>Calculate Schedule</strong>.
+                </p>
+
+            </div>
+
+            <div class="schedule-results hidden" id="scheduleResults">
+
+                <div class="schedule-result-highlight">
+
+                    <span>START FINAL MEASUREMENTS</span>
+
+                    <strong id="scheduleFinalStartHighlight">
+                        —
+                    </strong>
+
+                    <small id="scheduleFinalStartRelative">
+                        —
+                    </small>
+
+                </div>
+
+                <div class="schedule-duration-summary">
+
+                    <article class="schedule-summary-card initial">
+
+                        <span>T. Initial</span>
+
+                        <strong id="scheduleInitialResult">
+                            00:00:00
+                        </strong>
+
+                        <small>Initial measurement</small>
+
+                    </article>
+
+                    <article class="schedule-summary-card recirculation">
+
+                        <span>Recirculation</span>
+
+                        <strong id="scheduleRecirculationResult">
+                            00:00:00
+                        </strong>
+
+                        <small>Calculated automatically</small>
+
+                    </article>
+
+                    <article class="schedule-summary-card final">
+
+                        <span>T. Final</span>
+
+                        <strong id="scheduleFinalResult">
+                            00:00:00
+                        </strong>
+
+                        <small>Final measurement</small>
+
+                    </article>
+
+                </div>
+
+                <div class="schedule-total-bar">
+
+                    <div class="schedule-total-info">
+
+                        <span>Total test period</span>
+
+                        <strong id="scheduleTotalResult">
+                            00:00:00
+                        </strong>
+
+                    </div>
+
+                    <div class="schedule-progress">
+
+                        <span
+                            class="schedule-progress-initial"
+                            id="scheduleProgressInitial"
+                        ></span>
+
+                        <span
+                            class="schedule-progress-recirculation"
+                            id="scheduleProgressRecirculation"
+                        ></span>
+
+                        <span
+                            class="schedule-progress-final"
+                            id="scheduleProgressFinal"
+                        ></span>
+
+                    </div>
+
+                </div>
+
+                <div class="schedule-timeline">
+
+                    <div class="schedule-timeline-line"></div>
+
+                    <article class="schedule-timeline-item">
+
+                        <div class="schedule-timeline-marker">1</div>
+
+                        <div class="schedule-timeline-content">
+
+                            <span>INITIAL MEASUREMENT</span>
+
+                            <h4>Start T. Initial</h4>
+
+                            <strong id="scheduleInitialStartDate">
+                                —
+                            </strong>
+
+                            <small>
+                                Test period begins
+                            </small>
+
+                        </div>
+
+                    </article>
+
+                    <article class="schedule-timeline-item">
+
+                        <div class="schedule-timeline-marker">2</div>
+
+                        <div class="schedule-timeline-content">
+
+                            <span>RECIRCULATION</span>
+
+                            <h4>Start Recirculation</h4>
+
+                            <strong id="scheduleRecirculationStartDate">
+                                —
+                            </strong>
+
+                            <small id="scheduleRecirculationDurationText">
+                                —
+                            </small>
+
+                        </div>
+
+                    </article>
+
+                    <article class="schedule-timeline-item important">
+
+                        <div class="schedule-timeline-marker">3</div>
+
+                        <div class="schedule-timeline-content">
+
+                            <span>FINAL MEASUREMENT</span>
+
+                            <h4>Start T. Final</h4>
+
+                            <strong id="scheduleFinalStartDate">
+                                —
+                            </strong>
+
+                            <small id="scheduleFinalDurationText">
+                                —
+                            </small>
+
+                        </div>
+
+                    </article>
+
+                    <article class="schedule-timeline-item">
+
+                        <div class="schedule-timeline-marker complete">✓</div>
+
+                        <div class="schedule-timeline-content">
+
+                            <span>TEST COMPLETION</span>
+
+                            <h4>Complete T. Final</h4>
+
+                            <strong id="scheduleCompleteDate">
+                                —
+                            </strong>
+
+                            <small>
+                                Full test period completed
+                            </small>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="schedule-note">
+
+                    <strong>Schedule reminder</strong>
+
+                    <p id="scheduleReminder">
+                        —
+                    </p>
+
+                </div>
+
+            </div>
+
         </div>
 
     </div>
