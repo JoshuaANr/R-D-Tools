@@ -1,0 +1,408 @@
+/* ============================================
+   R&D TOOLS LIBRARY
+   UNIVERSAL MOBILE NAVIGATION
+============================================ */
+
+.mobile-menu-toggle {
+    display: none;
+}
+
+.mobile-navigation,
+.mobile-menu-overlay {
+    display: none;
+}
+
+/* ============================================
+   MOBILE
+============================================ */
+
+@media (max-width: 768px) {
+
+    /* NAVBAR */
+
+    .navbar {
+        height: 72px;
+        background: #E8F0F8;
+        border-bottom: 1px solid #D7E3F1;
+    }
+
+    .nav-container {
+        padding: 0 24px;
+    }
+
+    .logo {
+        font-size: 19px;
+        color: #151515;
+    }
+
+    .nav-menu,
+    .nav-actions {
+        display: none !important;
+    }
+
+    /* ========================================
+       HAMBURGER BUTTON
+    ======================================== */
+
+    .mobile-menu-toggle {
+        display: flex;
+
+        width: 44px;
+        height: 44px;
+
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        gap: 6px;
+
+        background: #FFFFFF;
+
+        border: 1px solid #D7E3F1;
+        border-radius: 12px;
+
+        cursor: pointer;
+
+        position: relative;
+        z-index: 1202;
+
+        transition: 300ms ease;
+    }
+
+    .mobile-menu-toggle span {
+        display: block;
+
+        width: 20px;
+        height: 2px;
+
+        background: #005BAA;
+        border-radius: 2px;
+
+        transition:
+            transform 350ms ease,
+            opacity 250ms ease;
+    }
+
+    /* HAMBURGER TO X */
+
+    .mobile-menu-toggle.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .mobile-menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .mobile-menu-toggle.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* ========================================
+       OVERLAY
+    ======================================== */
+
+    .mobile-menu-overlay {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        background: rgba(16, 35, 54, .30);
+
+        backdrop-filter: blur(3px);
+
+        z-index: 1100;
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition:
+            opacity 350ms ease,
+            visibility 350ms ease;
+    }
+
+    .mobile-menu-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* ========================================
+       NAVIGATION PANEL
+    ======================================== */
+
+    .mobile-navigation {
+        display: flex;
+
+        position: fixed;
+
+        top: 72px;
+        right: 0;
+
+        width: min(390px, 100%);
+        height: calc(100dvh - 72px);
+
+        background: #F8FBFE;
+
+        z-index: 1150;
+
+        flex-direction: column;
+
+        overflow-y: auto;
+        overscroll-behavior: contain;
+
+        border-left: 1px solid #D7E3F1;
+
+        box-shadow:
+            -20px 0 60px rgba(0, 50, 100, .08);
+
+        transform: translateX(105%);
+
+        visibility: hidden;
+
+        transition:
+            transform 450ms cubic-bezier(.22, 1, .36, 1),
+            visibility 450ms;
+    }
+
+    .mobile-navigation.active {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    /* ========================================
+       PANEL HEADER
+    ======================================== */
+
+    .mobile-menu-header {
+        padding: 32px 30px 24px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        gap: 10px;
+
+        border-bottom: 1px solid #E1EAF3;
+    }
+
+    .mobile-menu-header > span:first-child {
+        font-size: 11px;
+        font-weight: 700;
+
+        letter-spacing: 1.7px;
+
+        color: #005BAA;
+    }
+
+    .mobile-menu-indicator {
+        font-size: 9px;
+        letter-spacing: 1px;
+
+        color: #91A3B4;
+    }
+
+    /* ========================================
+       MAIN LINKS
+    ======================================== */
+
+    .mobile-menu-links {
+        padding: 12px 24px;
+        flex: 1;
+    }
+
+    .mobile-main-link,
+    .mobile-submenu-toggle {
+        display: flex;
+
+        width: 100%;
+
+        justify-content: space-between;
+        align-items: center;
+
+        padding: 21px 8px;
+
+        background: transparent;
+        border: none;
+
+        border-bottom: 1px solid #E1EAF3;
+
+        font-family: 'Inter', sans-serif;
+
+        font-size: 16px;
+        font-weight: 600;
+
+        color: #26394D;
+
+        text-align: left;
+
+        cursor: pointer;
+
+        transition: color 250ms ease;
+    }
+
+    .mobile-main-link:hover,
+    .mobile-submenu-toggle:hover {
+        color: #005BAA;
+    }
+
+    .mobile-link-arrow {
+        font-size: 18px;
+        font-weight: 400;
+
+        color: #8AA8C0;
+    }
+
+    /* ========================================
+       SUBMENU
+    ======================================== */
+
+    .mobile-arrow {
+        font-size: 22px;
+
+        color: #8AA8C0;
+
+        transition: transform 300ms ease;
+    }
+
+    .mobile-submenu-toggle.active .mobile-arrow {
+        transform: rotate(180deg);
+    }
+
+    .mobile-submenu {
+        display: grid;
+        grid-template-rows: 0fr;
+
+        transition: grid-template-rows 350ms ease;
+    }
+
+    .mobile-submenu.active {
+        grid-template-rows: 1fr;
+    }
+
+    .mobile-submenu > a {
+        display: none;
+    }
+
+    .mobile-submenu.active > a {
+        display: block;
+    }
+
+    .mobile-submenu a {
+        padding: 13px 18px;
+
+        font-size: 13px;
+        font-weight: 500;
+
+        color: #657C92;
+
+        border-left: 2px solid #D7E3F1;
+
+        margin-left: 8px;
+
+        transition:
+            color 250ms ease,
+            border-color 250ms ease,
+            background 250ms ease;
+    }
+
+    .mobile-submenu a:hover {
+        color: #005BAA;
+
+        border-left-color: #005BAA;
+
+        background: #EAF3FC;
+    }
+
+    /* ========================================
+       FOOTER
+    ======================================== */
+
+    .mobile-menu-footer {
+        padding: 28px 30px 35px;
+
+        background: #EDF4FA;
+
+        border-top: 1px solid #D7E3F1;
+    }
+
+    .mobile-menu-footer p {
+        font-size: 10px;
+        font-weight: 700;
+
+        letter-spacing: 1.5px;
+
+        color: #8AA0B5;
+
+        margin-bottom: 8px;
+    }
+
+    .mobile-menu-footer > span {
+        display: block;
+
+        font-family: 'Cormorant Garamond', serif;
+
+        font-size: 27px;
+        font-weight: 600;
+
+        color: #26394D;
+
+        margin-bottom: 24px;
+    }
+
+    .mobile-contact {
+        display: flex;
+
+        justify-content: space-between;
+        align-items: center;
+
+        padding: 15px 20px;
+
+        background: #005BAA;
+
+        border-radius: 12px;
+
+        color: #FFFFFF;
+
+        font-size: 13px;
+        font-weight: 600;
+
+        transition: background 250ms ease;
+    }
+
+    .mobile-contact:hover {
+        background: #004B8D;
+    }
+
+    /* ========================================
+       BODY SCROLL LOCK
+    ======================================== */
+
+    body.mobile-menu-open {
+        overflow: hidden;
+    }
+
+    /* KEYBOARD ACCESSIBILITY */
+
+    .mobile-menu-toggle:focus-visible,
+    .mobile-navigation a:focus-visible,
+    .mobile-navigation button:focus-visible {
+        outline: 2px solid #005BAA;
+        outline-offset: 3px;
+    }
+
+}
+
+/* ============================================
+   REDUCED MOTION
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mobile-navigation,
+    .mobile-menu-overlay,
+    .mobile-menu-toggle span,
+    .mobile-submenu {
+        transition: none !important;
+    }
+
+}

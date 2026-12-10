@@ -4687,3 +4687,576 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
+
+/* ============================================
+   R&D TOOLS LIBRARY
+   INTERACTIVE TRANSPARENT GLOBE
+============================================ */
+
+(function () {
+
+    const stage = document.getElementById("globe-stage");
+    const canvas = document.getElementById("globe-canvas");
+    const labelsContainer = document.getElementById("globe-labels");
+    const detail = document.getElementById("globe-detail");
+
+    if (!stage || !canvas || !labelsContainer || !detail) {
+        return;
+    }
+
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) return;
+
+    /* =====================================
+       NAVIGATION SECTIONS
+    ===================================== */
+
+    const sections = [
+
+        {
+            name: "Information Tools",
+            description: "Engineering resources and chamber profiles.",
+            url: "informationTools.html",
+            lat: 15,
+            lon: 0
+        },
+
+        {
+            name: "T12",
+            description: "Procedures and reference materials.",
+            url: "t12.html",
+            lat: 48,
+            lon: 75
+        },
+
+        {
+            name: "Excel Tools",
+            description: "Verification spreadsheets and analysis.",
+            url: "analysisExcel.html",
+            lat: -20,
+            lon: 140
+        },
+
+        {
+            name: "Shift Concerns",
+            description: "Shift reporting and observations.",
+            url: "concerns.html",
+            lat: -43,
+            lon: 220
+        },
+
+        {
+            name: "Knowledge Center",
+            description: "Guides and technical documentation.",
+            url: "knowledgeCenter.html",
+            lat: 33,
+            lon: 290
+        }
+
+    ];
+
+    /* =====================================
+       GLOBE CONFIGURATION
+    ===================================== */
+
+    let yaw = 0.15;
+    let pitch = -0.22;
+
+    let dragging = false;
+
+    let previousX = 0;
+    let previousY = 0;
+
+    let resumeTime = 0;
+    let lastFrame = 0;
+
+    let width = 0;
+    let height = 0;
+
+    const rotationSpeed = 0.00017;
+    const dragSensitivity = 0.009;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    /* =====================================
+       CREATE NAVIGATION LABELS
+    ===================================== */
+
+    const buttons = sections.map(section => {
+
+        const button = document.createElement("a");
+
+        button.className = "globe-label";
+        button.href = section.url;
+        button.textContent = section.name;
+
+        button.setAttribute(
+            "aria-label",
+            "Open " + section.name
+        );
+
+        button.addEventListener("mouseenter", () => {
+            showDescription(section);
+        });
+
+        button.addEventListener("focus", () => {
+            showDescription(section);
+        });
+
+        button.addEventListener("click", () => {
+            showDescription(section);
+        });
+
+        labelsContainer.appendChild(button);
+
+        return button;
+
+    });
+
+    /* =====================================
+       SECTION DESCRIPTION
+    ===================================== */
+
+    function showDescription(section) {
+
+        detail.replaceChildren();
+
+        const title = document.createElement("strong");
+        title.textContent = section.name;
+
+        detail.appendChild(title);
+
+        detail.appendChild(
+            document.createTextNode(
+                " · " + section.description
+            )
+        );
+
+    }
+
+    /* =====================================
+       CANVAS RESIZE
+    ===================================== */
+
+    function resizeCanvas() {
+
+        const bounds = stage.getBoundingClientRect();
+
+        width = bounds.width;
+        height = bounds.height;
+
+        const pixelRatio = Math.min(
+            window.devicePixelRatio || 1,
+            2
+        );
+
+        canvas.width = Math.round(width * pixelRatio);
+        canvas.height = Math.round(height * pixelRatio);
+
+        ctx.setTransform(
+            pixelRatio,
+            0,
+            0,
+            pixelRatio,
+            0,
+            0
+        );
+
+    }
+
+    /* =====================================
+       3D SPHERE PROJECTION
+    ===================================== */
+
+    function projectPoint(latitude, longitude, radius) {
+
+        const lat = latitude * Math.PI / 180;
+        const lon = longitude * Math.PI / 180 + yaw;
+
+        const x = Math.cos(lat) * Math.sin(lon);
+        const y = Math.sin(lat);
+        const z = Math.cos(lat) * Math.cos(lon);
+
+        return {
+
+            x: x * radius,
+
+            y: (
+                y * Math.cos(pitch) -
+                z * Math.sin(pitch)
+            ) * radius,
+
+            z:
+                y * Math.sin(pitch) +
+                z * Math.cos(pitch)
+
+        };
+
+    }
+
+    /* =====================================
+       DRAW GLOBE GRID
+    ===================================== */
+
+    function drawGrid(centerX, centerY, radius) {
+
+        for (const side of [-1, 1]) {
+
+            // Latitude lines
+
+            for (let lat = -75; lat <= 75; lat += 15) {
+
+                ctx.beginPath();
+
+                let drawing = false;
+
+                for (let lon = 0; lon <= 360; lon += 2) {
+
+                    const point = projectPoint(
+                        lat,
+                        lon,
+                        radius
+                    );
+
+                    const visibleSide =
+                        point.z >= 0 ? 1 : -1;
+
+                    if (visibleSide === side) {
+
+                        const x = centerX + point.x;
+                        const y = centerY - point.y;
+
+                        if (!drawing) {
+                            ctx.moveTo(x, y);
+                        } else {
+                            ctx.lineTo(x, y);
+                        }
+
+                        drawing = true;
+
+                    } else {
+
+                        drawing = false;
+
+                    }
+
+                }
+
+                ctx.strokeStyle =
+                    side === 1
+                        ? "rgba(102,143,174,0.61)"
+                        : "rgba(158,184,203,0.24)";
+
+                ctx.lineWidth =
+                    side === 1 ? 0.85 : 0.65;
+
+                ctx.stroke();
+
+            }
+
+            // Longitude lines
+
+            for (let lon = 0; lon < 360; lon += 15) {
+
+                ctx.beginPath();
+
+                let drawing = false;
+
+                for (let lat = -90; lat <= 90; lat += 2) {
+
+                    const point = projectPoint(
+                        lat,
+                        lon,
+                        radius
+                    );
+
+                    const visibleSide =
+                        point.z >= 0 ? 1 : -1;
+
+                    if (visibleSide === side) {
+
+                        const x = centerX + point.x;
+                        const y = centerY - point.y;
+
+                        if (!drawing) {
+                            ctx.moveTo(x, y);
+                        } else {
+                            ctx.lineTo(x, y);
+                        }
+
+                        drawing = true;
+
+                    } else {
+
+                        drawing = false;
+
+                    }
+
+                }
+
+                ctx.strokeStyle =
+                    side === 1
+                        ? "rgba(102,143,174,0.61)"
+                        : "rgba(158,184,203,0.24)";
+
+                ctx.lineWidth =
+                    side === 1 ? 0.85 : 0.65;
+
+                ctx.stroke();
+
+            }
+
+        }
+
+    }
+
+    /* =====================================
+       DRAW OUTER SPHERE
+    ===================================== */
+
+    function drawSphereOutline(centerX, centerY, radius) {
+
+        ctx.beginPath();
+
+        ctx.arc(
+            centerX,
+            centerY,
+            radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.strokeStyle = "rgba(119,155,183,0.51)";
+        ctx.lineWidth = 1;
+
+        ctx.stroke();
+
+    }
+
+    /* =====================================
+       POSITION SECTION LABELS
+    ===================================== */
+
+    function updateLabels(centerX, centerY, radius) {
+
+        sections.forEach((section, index) => {
+
+            const point = projectPoint(
+                section.lat,
+                section.lon,
+                radius
+            );
+
+            const button = buttons[index];
+
+            const visible = point.z > 0.08;
+
+            button.hidden = !visible;
+
+            if (!visible) return;
+
+            const x = centerX + point.x;
+            const y = centerY - point.y;
+
+            button.style.left = x + "px";
+            button.style.top = y + "px";
+
+            // Navigation marker
+
+            ctx.beginPath();
+
+            ctx.arc(
+                x,
+                y,
+                3,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle = "#477d9f";
+            ctx.fill();
+
+        });
+
+    }
+
+    /* =====================================
+       ANIMATION LOOP
+    ===================================== */
+
+    function animate(time) {
+
+        const deltaTime = Math.min(
+            time - lastFrame || 16,
+            50
+        );
+
+        lastFrame = time;
+
+        if (
+            !dragging &&
+            time > resumeTime &&
+            !reducedMotion.matches
+        ) {
+
+            yaw += deltaTime * rotationSpeed;
+
+        }
+
+        ctx.clearRect(
+            0,
+            0,
+            width,
+            height
+        );
+
+        const centerX = width / 2;
+        const centerY = height / 2;
+
+        const radius = Math.min(
+            width * 0.35,
+            height * 0.43,
+            210
+        );
+
+        // Limit drawing to sphere boundary
+
+        ctx.save();
+
+        ctx.beginPath();
+
+        ctx.arc(
+            centerX,
+            centerY,
+            radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.clip();
+
+        drawGrid(
+            centerX,
+            centerY,
+            radius
+        );
+
+        ctx.restore();
+
+        drawSphereOutline(
+            centerX,
+            centerY,
+            radius
+        );
+
+        updateLabels(
+            centerX,
+            centerY,
+            radius
+        );
+
+        requestAnimationFrame(animate);
+
+    }
+
+    /* =====================================
+       MANUAL ROTATION
+    ===================================== */
+
+    stage.addEventListener("pointerdown", event => {
+
+        if (event.target.closest(".globe-label")) {
+            return;
+        }
+
+        dragging = true;
+
+        previousX = event.clientX;
+        previousY = event.clientY;
+
+        stage.setPointerCapture(event.pointerId);
+
+    });
+
+    stage.addEventListener("pointermove", event => {
+
+        if (!dragging) return;
+
+        const deltaX = event.clientX - previousX;
+        const deltaY = event.clientY - previousY;
+
+        yaw += deltaX * dragSensitivity;
+
+        pitch += deltaY * 0.007;
+
+        // Limit vertical rotation
+
+        pitch = Math.max(
+            -1.2,
+            Math.min(1.2, pitch)
+        );
+
+        previousX = event.clientX;
+        previousY = event.clientY;
+
+    });
+
+    /* =====================================
+       RESUME AUTOMATIC ROTATION
+    ===================================== */
+
+    function stopDragging() {
+
+        dragging = false;
+
+        // Resume after 1.8 seconds
+
+        resumeTime = performance.now() + 1800;
+
+    }
+
+    stage.addEventListener(
+        "pointerup",
+        stopDragging
+    );
+
+    stage.addEventListener(
+        "pointercancel",
+        stopDragging
+    );
+
+    stage.addEventListener(
+        "lostpointercapture",
+        stopDragging
+    );
+
+    /* =====================================
+       INITIALIZATION
+    ===================================== */
+
+    if (window.ResizeObserver) {
+
+        const observer = new ResizeObserver(
+            resizeCanvas
+        );
+
+        observer.observe(stage);
+
+    } else {
+
+        window.addEventListener(
+            "resize",
+            resizeCanvas
+        );
+
+    }
+
+    resizeCanvas();
+
+    requestAnimationFrame(animate);
+
+})();

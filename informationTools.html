@@ -9,9 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="css/informationTools.css">
+<link rel="stylesheet" href="css/mobileMenu.css">
 <link rel="icon" href="img/ICU-MainMenu.png" />
 </head>
 <body>
@@ -152,7 +153,157 @@
 
     </div>
 
+    <button
+    class="mobile-menu-toggle"
+    id="mobileMenuToggle"
+    type="button"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="mobileNavigation"
+>
+    <span></span>
+    <span></span>
+    <span></span>
+    </button>
+
   </div>
+
+   <!-- ==========================================
+     MOBILE NAVIGATION
+========================================== -->
+
+<div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+<nav
+    class="mobile-navigation"
+    id="mobileNavigation"
+    aria-label="Mobile navigation"
+    aria-hidden="true"
+    inert
+>
+
+    <div class="mobile-menu-header">
+        <span>EXPLORE R&D TOOLS</span>
+        <span class="mobile-menu-indicator">NAVIGATION</span>
+    </div>
+
+    <div class="mobile-menu-links">
+
+        <!-- TOOLS -->
+
+        <div class="mobile-menu-group">
+
+            <button class="mobile-submenu-toggle"
+                    type="button"
+                    aria-expanded="false">
+
+                <span>Information Tools</span>
+                <span class="mobile-arrow">⌄</span>
+
+            </button>
+
+            <div class="mobile-submenu">
+
+                <a href="informationTools.html">
+                    All Information Tools
+                </a>
+
+                <a href="informationTools.html#profile-chambers">
+                    Chamber Profile
+                </a>
+
+                <a href="informationTools.html#test-schedule">
+                    Test Schedule Calculator
+                </a>
+
+                <a href="informationTools.html#sample-analyzer">
+                    Sample Impact Analyzer
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- T12 -->
+
+        <a href="t12.html" class="mobile-main-link">
+            <span>T12</span>
+            <span class="mobile-link-arrow">↗</span>
+        </a>
+
+        <!-- EXCEL -->
+
+        <div class="mobile-menu-group">
+
+            <button class="mobile-submenu-toggle"
+                    type="button"
+                    aria-expanded="false">
+
+                <span>Excel Tools</span>
+                <span class="mobile-arrow">⌄</span>
+
+            </button>
+
+            <div class="mobile-submenu">
+
+                <a href="analysisExcel.html">
+                    All Excel Tools
+                </a>
+
+                <a href="analysisExcel.html">
+                    Instantaneous Rate
+                </a>
+
+                <a href="analysisExcel.html">
+                    Volume Error Analysis
+                </a>
+
+                <a href="analysisExcel.html">
+                    Spreadsheet Analysis
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- SHIFT CONCERNS -->
+
+        <a href="concerns.html" class="mobile-main-link">
+            <span>Shift Concerns</span>
+            <span class="mobile-link-arrow">↗</span>
+        </a>
+
+        <!-- KNOWLEDGE CENTER -->
+
+        <a href="knowledgeCenter.html" class="mobile-main-link">
+            <span>Knowledge Center</span>
+            <span class="mobile-link-arrow">↗</span>
+        </a>
+
+    </div>
+
+    <div class="mobile-menu-footer">
+
+        <p>ENGINEERING RESOURCES</p>
+
+        <span>
+            R&D Tools Library
+        </span>
+
+        <a href="https://teams.microsoft.com/l/chat/0/0?users=joshua.nunez@icumed.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="mobile-contact">
+
+            Get in Touch
+            <span>↗</span>
+
+        </a>
+
+    </div>
+
+</nav>
+ 
 
 </header>
 
@@ -1515,6 +1666,7 @@
 <!-- -------------------------------------------------------------------------------------------------------------------------- -->
 
 <script src="js/script.js"></script>
+<script src="js/mobileMenu.js"></script>
 
 </body>
 </html>
