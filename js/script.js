@@ -4778,6 +4778,23 @@ document.addEventListener("DOMContentLoaded", function () {
     const rotationSpeed = 0.00017;
     const dragSensitivity = 0.009;
 
+    /* =====================================
+   TRAVELING CONNECTION EFFECT
+    ===================================== */
+
+    const connectionSpeed = 0.00012;
+
+    const trailLength = 0.32;
+
+    const connectionColor = {
+        r: 0,
+        g: 91,
+        b: 170
+    };
+
+    let connectionProgress = 0;
+    let connectionIndex = 0;
+
     const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     );
@@ -5038,6 +5055,217 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* =====================================
+   ANIMATED CONNECTION TRAIL
+===================================== */
+
+function drawConnection(centerX, centerY, radius, deltaTime) {
+
+    if (!reducedMotion.matches) {
+        connectionProgress += deltaTime * connectionSpeed;
+    }
+
+    if (connectionProgress >= 1) {
+
+        connectionProgress -= 1;
+
+        connectionIndex =
+            (connectionIndex + 1) % sections.length;
+
+    }
+
+    const start = sections[connectionIndex];
+
+    const end = sections[
+        (connectionIndex + 1) % sections.length
+    ];
+
+    // Convert latitude and longitude into a 3D vector
+
+    function toVector(lat, lon) {
+
+        const a = lat * Math.PI / 180;
+        const b = lon * Math.PI / 180;
+
+        return {
+            x: Math.cos(a) * Math.sin(b),
+            y: Math.sin(a),
+            z: Math.cos(a) * Math.cos(b)
+        };
+
+    }
+
+    const a = toVector(start.lat, start.lon);
+    const b = toVector(end.lat, end.lon);
+
+    // Interpolate along the spherical surface
+
+    function interpolate(t) {
+
+        const dot = Math.max(
+            -1,
+            Math.min(
+                1,
+                a.x * b.x + a.y * b.y + a.z * b.z
+            )
+        );
+
+        const angle = Math.acos(dot);
+
+        let x, y, z;
+
+        if (angle < 0.0001) {
+
+            x = a.x;
+            y = a.y;
+            z = a.z;
+
+        } else {
+
+            const sinAngle = Math.sin(angle);
+
+            const weightA =
+                Math.sin((1 - t) * angle) / sinAngle;
+
+            const weightB =
+                Math.sin(t * angle) / sinAngle;
+
+            x = weightA * a.x + weightB * b.x;
+            y = weightA * a.y + weightB * b.y;
+            z = weightA * a.z + weightB * b.z;
+
+        }
+
+        // Apply globe rotation
+
+        const rotatedX =
+            x * Math.cos(yaw) + z * Math.sin(yaw);
+
+        const rotatedZ =
+            -x * Math.sin(yaw) + z * Math.cos(yaw);
+
+        const rotatedY =
+            y * Math.cos(pitch) -
+            rotatedZ * Math.sin(pitch);
+
+        const depth =
+            y * Math.sin(pitch) +
+            rotatedZ * Math.cos(pitch);
+
+        return {
+            x: centerX + rotatedX * radius,
+            y: centerY - rotatedY * radius,
+            z: depth
+        };
+
+    }
+
+    // Draw a fading trail behind the moving point
+
+    const segments = 65;
+
+    for (let i = 0; i < segments; i++) {
+
+        const t1 =
+            connectionProgress -
+            trailLength * (1 - i / segments);
+
+        const t2 =
+            connectionProgress -
+            trailLength * (1 - (i + 1) / segments);
+
+        if (t1 < 0 || t2 < 0) continue;
+
+        const p1 = interpolate(t1);
+        const p2 = interpolate(t2);
+
+        // Hide segments behind the globe
+
+        if (p1.z <= 0 || p2.z <= 0) continue;
+
+        const opacity = Math.pow(
+            (i + 1) / segments,
+            1.8
+        ) * 0.75;
+
+        ctx.beginPath();
+
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+
+        ctx.strokeStyle =
+            `rgba(
+                ${connectionColor.r},
+                ${connectionColor.g},
+                ${connectionColor.b},
+                ${opacity}
+            )`;
+
+        ctx.lineWidth = 1.8;
+
+        ctx.lineCap = "round";
+
+        ctx.stroke();
+
+    }
+
+    // Moving luminous point
+
+    const head = interpolate(connectionProgress);
+
+    if (head.z > 0) {
+
+        const glow = ctx.createRadialGradient(
+            head.x,
+            head.y,
+            0,
+            head.x,
+            head.y,
+            16
+        );
+
+        glow.addColorStop(
+            0,
+            "rgba(0,91,170,0.35)"
+        );
+
+        glow.addColorStop(
+            1,
+            "rgba(0,91,170,0)"
+        );
+
+        ctx.beginPath();
+
+        ctx.arc(
+            head.x,
+            head.y,
+            16,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = glow;
+        ctx.fill();
+
+        // Bright central point
+
+        ctx.beginPath();
+
+        ctx.arc(
+            head.x,
+            head.y,
+            3.5,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = "#005BAA";
+        ctx.fill();
+
+    }
+
+}
+
+    /* =====================================
        POSITION SECTION LABELS
     ===================================== */
 
@@ -5152,6 +5380,17 @@ document.addEventListener("DOMContentLoaded", function () {
             centerY,
             radius
         );
+
+        // Animated connection between sections
+
+        drawConnection(
+            centerX,
+            centerY,
+            radius,
+            deltaTime
+        );
+
+        // Navigation labels
 
         updateLabels(
             centerX,
