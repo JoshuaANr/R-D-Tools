@@ -5499,3 +5499,255 @@ function drawConnection(centerX, centerY, radius, deltaTime) {
     requestAnimationFrame(animate);
 
 })();
+
+/* =====================================================
+   INTERACTIVE CHAMBER PROFILE VIEWER
+===================================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const profileButton = document.getElementById("chamberProfileButton");
+    const profileMenu = document.getElementById("chamberProfileMenu");
+
+    if (!profileButton || !profileMenu) return;
+
+    const screenProfile = document.getElementById("chamberScreenProfile");
+    const screenSetpoint = document.getElementById("chamberSetpoint");
+
+    const selectedTitle = document.getElementById("chamberSelectedTitle");
+    const selectedDescription = document.getElementById("chamberSelectedDescription");
+
+    const stepsBody = document.getElementById("chamberStepsBody");
+    const stepCount = document.getElementById("chamberStepCount");
+
+    const profileStatus = document.getElementById("chamberProfileStatus");
+    const profileDetails = document.getElementById("chamberProfileDetails");
+
+    /* =====================================================
+       PROFILE DATA
+    ===================================================== */
+
+    const chamberProfiles = {
+
+        "40": {
+
+            title: "Chamber Profile 40°C",
+
+            description:
+                "Environmental chamber profile with programmed temperature, humidity, and controller states.",
+
+            steps: [
+
+                ["Step 1", "00:30:00", "21°C", "0%", "ON", "OFF", "OFF"],
+                ["Step 2", "00:45:00", "40°C", "0%", "ON", "OFF", "OFF"],
+                ["Step 3", "00:45:00", "40°C", "60%", "ON", "ON", "OFF"],
+                ["Step 4", "999:59:59", "40°C", "60%", "ON", "ON", "OFF"],
+                ["Step 5", "01:30:00", "21°C", "40%", "ON", "ON", "OFF"],
+                ["Step 6", "00:30:00", "21°C", "0%", "ON", "OFF", "OFF"]
+
+            ]
+
+        },
+
+        "35": {
+
+            title: "Chamber Profile 35°C",
+
+            description:
+                "Environmental chamber profile with programmed temperature, humidity, and controller states.",
+
+            steps: [
+
+                ["Step 1", "00:30:00", "21°C", "0%", "ON", "OFF", "OFF"],
+                ["Step 2", "01:00:00", "35°C", "0%", "ON", "OFF", "OFF"],
+                ["Step 3", "01:00:00", "35°C", "60%", "ON", "ON", "OFF"],
+                ["Step 4", "999:59:59", "35°C", "60%", "ON", "ON", "OFF"],
+                ["Step 5", "01:00:00", "30°C", "10%", "ON", "OFF", "OFF"],
+                ["Step 6", "00:40:00", "21°C", "10%", "ON", "OFF", "OFF"]
+
+            ]
+
+        },
+
+        "5": {
+
+            title: "Chamber Profile 5°C",
+
+            description:
+                "Low-temperature environmental chamber profile with air purge enabled during 5°C steps.",
+
+            steps: [
+
+                ["Step 1", "00:30:00", "21°C", "0%", "ON", "OFF", "OFF"],
+                ["Step 2", "00:15:00", "21°C", "0%", "ON", "OFF", "OFF"],
+                ["Step 3", "00:45:00", "5°C", "0%", "ON", "OFF", "ON"],
+                ["Step 4", "999:59:59", "5°C", "0%", "ON", "OFF", "ON"],
+                ["Step 5", "00:40:00", "21°C", "0%", "ON", "OFF", "OFF"]
+
+            ]
+
+        }
+
+    };
+
+    /* =====================================================
+       OPEN / CLOSE PROFILE MENU
+    ===================================================== */
+
+    function setMenuOpen(open) {
+
+        profileMenu.hidden = !open;
+
+        profileButton.setAttribute(
+            "aria-expanded",
+            String(open)
+        );
+
+    }
+
+    profileButton.addEventListener("click", () => {
+
+        setMenuOpen(profileMenu.hidden);
+
+    });
+
+    /* =====================================================
+       SELECT PROFILE
+    ===================================================== */
+
+    function selectChamberProfile(profileKey) {
+
+        const profile = chamberProfiles[profileKey];
+
+        if (!profile) return;
+
+        /* UPDATE CONTROLLER SCREEN */
+
+        screenProfile.textContent = `${profileKey}°C Profile`;
+
+        screenSetpoint.textContent = `${profileKey}°C`;
+
+        /* UPDATE INFORMATION */
+
+        selectedTitle.textContent = profile.title;
+
+        selectedDescription.textContent = profile.description;
+
+        stepCount.textContent =
+            `${profile.steps.length} Programmed Steps`;
+
+        /* CLEAR PREVIOUS STEPS */
+
+        stepsBody.replaceChildren();
+
+        /* GENERATE STEP ROWS */
+
+        profile.steps.forEach((step, index) => {
+
+            const row = document.createElement("tr");
+
+            row.style.animationDelay = `${index * 55}ms`;
+
+            step.forEach((value, columnIndex) => {
+
+                const cell = document.createElement("td");
+
+                if (columnIndex === 4 || columnIndex === 5 || columnIndex === 6) {
+
+                    const badge = document.createElement("span");
+
+                    badge.className =
+                        `chamber-state ${value.toLowerCase()}`;
+
+                    badge.textContent = value;
+
+                    cell.appendChild(badge);
+
+                } else {
+
+                    cell.textContent = value;
+
+                }
+
+                row.appendChild(cell);
+
+            });
+
+            stepsBody.appendChild(row);
+
+        });
+
+        /* UPDATE STATUS */
+
+        profileStatus.textContent =
+            `${profile.title} · Profile data loaded`;
+
+        profileDetails.classList.add("loaded");
+
+        /* HIGHLIGHT SELECTED OPTION */
+
+        profileMenu.querySelectorAll("button").forEach(button => {
+
+            button.classList.toggle(
+                "active",
+                button.dataset.chamberProfile === profileKey
+            );
+
+        });
+
+        /* CLOSE MENU */
+
+        setMenuOpen(false);
+
+    }
+
+    /* =====================================================
+       PROFILE BUTTON EVENTS
+    ===================================================== */
+
+    profileMenu.querySelectorAll("button").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const profileKey = button.dataset.chamberProfile;
+
+            selectChamberProfile(profileKey);
+
+        });
+
+    });
+
+    /* =====================================================
+       CLOSE MENU WHEN CLICKING OUTSIDE
+    ===================================================== */
+
+    document.addEventListener("click", event => {
+
+        if (
+            !profileButton.contains(event.target) &&
+            !profileMenu.contains(event.target)
+        ) {
+
+            setMenuOpen(false);
+
+        }
+
+    });
+
+    /* =====================================================
+       KEYBOARD SUPPORT
+    ===================================================== */
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape" && !profileMenu.hidden) {
+
+            setMenuOpen(false);
+
+            profileButton.focus();
+
+        }
+
+    });
+
+});
